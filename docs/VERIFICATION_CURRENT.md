@@ -4,11 +4,11 @@ Updated 2026-12-06. Evidence applies to the named source, artifact and exercised
 
 ## Selected Windows portable
 
-- Build source: `13e92299a13dada40c89c9ca9a141d1239cdbd6c`; `apps/desktop/` tree: `707b011c2ef4a29ef5f3d3de784be21c415c328c`.
-- Portable: `jarvis-desktop-786b188537ea87b44e90c09639a2bdb9edd313d23c1ac16eab389224a26caae6.exe` (28,258,816 bytes).
-- SHA-256: `786b188537ea87b44e90c09639a2bdb9edd313d23c1ac16eab389224a26caae6`.
-- One optimized build completed in 671.5 seconds (`./tools/checks/agent.ps1 -Build`). Subsequent release-document changes do not change embedded application inputs.
-- The manifest selects the latest portable and retires obsolete root `jarvis-desktop-327b7dcd8d90c4897ab8da5da44650ad4a29a4df37fe0391144120e2384895e2.exe`. The required terminal companion remains `desktop-bin/companions/terax/2e2471fb833e097d/terax-cli.exe`, SHA-256 `2e2471fb833e097d0edd8f0dc525f1dcd02ed0dc3254110acbbb5a871bd8ed51`, with its upstream notices. Python packages, engines and model weights remain separate.
+- Build source: `2afe5ed4fc2eab657f277d5316ff0e8df2daa45d`; `apps/desktop/` tree: `a429cbccd7000fa0106bb2beadc71b00d3d936a7`.
+- Portable: `jarvis-desktop-d37eea32a291082266f9d8435e249cdf550d65cf2dc68d6f1f1c0070fadcf1c1.exe` (28,258,816 bytes; PE `CompanyName`: `johnmart19`, `ProductName`: `Jarvis`).
+- SHA-256: `d37eea32a291082266f9d8435e249cdf550d65cf2dc68d6f1f1c0070fadcf1c1`.
+- One optimized build completed in 320.2 seconds (`./tools/checks/agent.ps1 -Build`). Subsequent release-document changes do not change embedded application inputs.
+- The manifest selects the latest portable and retires obsolete root `jarvis-desktop-786b188537ea87b44e90c09639a2bdb9edd313d23c1ac16eab389224a26caae6.exe`. The required terminal companion remains `desktop-bin/companions/terax/2e2471fb833e097d/terax-cli.exe`, SHA-256 `2e2471fb833e097d0edd8f0dc525f1dcd02ed0dc3254110acbbb5a871bd8ed51`, with its upstream notices. Python packages, engines and model weights remain separate.
 
 ## Dependency-refresh and PR integration verification
 
