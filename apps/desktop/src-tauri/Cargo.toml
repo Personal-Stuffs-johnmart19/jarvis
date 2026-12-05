@@ -1,3 +1,7 @@
+[workspace]
+members = [".", "workbench-core"]
+exclude = ["workbench-core/crates/terax-cli"]
+
 [package]
 name = "jarvis-desktop"
 version = "0.1.0"

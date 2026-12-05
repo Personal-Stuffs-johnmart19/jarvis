@@ -2,21 +2,31 @@ version: 2
 updates:
   - package-ecosystem: npm
     directories: ['/apps/desktop', '/tools/dev']
-    schedule: {interval: weekly}
+    schedule:
+      interval: weekly
+    cooldown:
+      # Align with apps/desktop/pnpm-workspace.yaml minimumReleaseAge (1440m / 24h).
+      default-days: 3
     open-pull-requests-limit: 3
     groups:
-      compatible-npm:
-        update-types: [minor, patch]
+      # Dependabot assigns updates to the first matching group; keep specific groups before catch-alls.
       ai-sdk:
         patterns: ['ai', '@ai-sdk/*']
+      compatible-npm:
+        patterns: ['*']
+        exclude-patterns: ['ai', '@ai-sdk/*']
+        update-types: [minor, patch]
   - package-ecosystem: pip
     directory: /
-    schedule: {interval: weekly}
+    schedule:
+      interval: weekly
+    cooldown:
+      default-days: 3
     open-pull-requests-limit: 2
     # Known incompatible proposals; revisit when the parent SDK/SymPy bounds change.
     ignore:
       - dependency-name: tenacity
-        versions: ['9.2.1']
+        versions: ['>=9.2']
       - dependency-name: mpmath
         versions: ['>=1.4']
       - dependency-name: websockets
@@ -26,21 +36,32 @@ updates:
       winrt-cohort:
         patterns: ['winrt-*']
       python-compatible:
+        patterns: ['*']
+        exclude-patterns: ['winrt-*']
         update-types: [minor, patch]
   - package-ecosystem: cargo
-    directories: ['/apps/desktop/src-tauri', '/apps/desktop/src-tauri/workbench-core']
-    schedule: {interval: weekly}
+    # workbench-core is a workspace member of apps/desktop/src-tauri/Cargo.toml
+    # so both manifests and apps/desktop/src-tauri/Cargo.lock stay in sync.
+    directory: /apps/desktop/src-tauri
+    schedule:
+      interval: weekly
+    cooldown:
+      default-days: 3
     open-pull-requests-limit: 2
     # Tauri currently links gtk-sys 0.18; keep other Rust updates enabled.
     ignore:
       - dependency-name: gtk
-        versions: ['0.19.0']
+        versions: ['>=0.19']
     groups:
       rust-compatible:
+        patterns: ['*']
         update-types: [minor, patch]
   - package-ecosystem: github-actions
     directory: /
-    schedule: {interval: weekly}
+    schedule:
+      interval: weekly
+    cooldown:
+      default-days: 3
     open-pull-requests-limit: 1
     groups:
       actions:
