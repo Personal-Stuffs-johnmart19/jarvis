@@ -12,7 +12,14 @@ fn root() -> PathBuf {
 fn python() -> PathBuf {
     #[cfg(windows)]
     {
-        root().join(".cache/qa-tools/Scripts/python.exe")
+        let cached = root().join(".cache/qa-tools/Scripts/python.exe");
+        if cached.is_file() {
+            cached
+        } else {
+            which::which("python")
+                .or_else(|_| which::which("python3"))
+                .expect("Python required for offline MCP fixtures")
+        }
     }
     #[cfg(not(windows))]
     {
@@ -540,7 +547,7 @@ async fn timeout_cleans_up_handshake_and_active_call_without_replaying() {
     let temp = tempfile::tempdir().unwrap();
     let config = server(temp.path(), &["--no-initialize"]);
     let mut manager = McpManager::new(temp.path().join("config.json"));
-    manager.connect_timeout = Duration::from_millis(500);
+    manager.connect_timeout = Duration::from_millis(1500);
     manager.call_timeout = Duration::from_millis(500);
     manager
         .save(McpConfig {
