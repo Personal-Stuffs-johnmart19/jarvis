@@ -1,5 +1,9 @@
 # Models and managed downloads
 
+<p align="center">
+  <img src="../.github/assets/models-and-speech.svg" alt="Models, providers and speech: cloud and local chat models share one catalogue while speech recognition, synthesis and speakers stay separate" width="880" />
+</p>
+
 Models & Providers selects shared defaults and independent autocomplete models. Integrations owns connections and credentials. Runtime pickers list configured cloud choices, discovered installed LM Studio/Ollama models and complete managed manifests. Unloaded models remain selectable and load on use. Discovery itself must not start inference.
 
 ## Managed library

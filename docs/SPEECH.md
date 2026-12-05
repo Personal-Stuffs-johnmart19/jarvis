@@ -1,5 +1,9 @@
 # Speech and voice
 
+<p align="center">
+  <img src="../.github/assets/models-and-speech.svg" alt="Models, providers and speech: cloud and local chat models share one catalogue while speech recognition, synthesis and speakers stay separate" width="880" />
+</p>
+
 Open **Settings → Speech & Voice** to choose microphone, synthesis model and speaker. Chat-model selection does not select recognition or synthesis. Device names originate from the operating system and are not translated by Jarvis.
 
 ## Recognition

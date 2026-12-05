@@ -1,6 +1,34 @@
+<p align="center">
+  <img src=".github/assets/hero.svg" alt="Jarvis: Windows desktop assistant with shared chat, files, editor, terminals, tools and voice" width="880" />
+</p>
+
 # Jarvis
 
-A Windows desktop assistant with shared chat, files, editor, terminals, tools and voice. React/TypeScript runs inside Tauri; native services and the Python backend share model configuration, data access and approvals.
+A Windows desktop assistant with shared chat, files, editor, terminals, tools and voice. React/TypeScript runs inside Tauri; native Rust services and the Python backend share model configuration, data access and approvals.
+
+- [Surfaces and capabilities](#surfaces-and-capabilities)
+- [Start](#start)
+- [Models and speech](#models-and-speech)
+- [Approvals and boundaries](#approvals-and-boundaries)
+- [How it works](#how-it-works)
+- [Documentation](#documentation)
+- [Development and distribution](#development-and-distribution)
+- [Source and integrations](#source-and-integrations)
+
+## Surfaces and capabilities
+
+<p align="center">
+  <img src=".github/assets/workspace.svg" alt="Jarvis surfaces: Chat and Voice, Files and Editor, Terminals and Utilities, Models and Providers, Documents and RAG, Integrations and MCP" width="880" />
+</p>
+
+- Common cloud/local chat model selection, tool catalogue and approval flow across **Chat** and **Files & Tools**.
+- Windows drives and WSL workspaces, live unsaved editor context, interactive AI diff tabs, file attachments and an uploaded document library.
+- Explicit embedding/RAG, source citations, source refresh and approved index rebuilds.
+- Configured LM Studio, Ollama, managed `llama.cpp`, OpenAI-compatible endpoints and native `rmcp` MCP connections.
+- Separate recognition, synthesis-model and speaker settings; engine-specific controls and model resources.
+- Owned command process-tree cleanup, utility discovery/execution, archive operations and controlled installation settings.
+
+Model modalities, tools, runtimes and credentials determine what is usable. Installed or downloadable does not imply universal compatibility. Current limitations are documented rather than advertised as completed features.
 
 ## Start
 
@@ -10,18 +38,37 @@ A Windows desktop assistant with shared chat, files, editor, terminals, tools an
 4. Configure credentials/endpoints in **Settings → Integrations**, then select a model in **Models & Providers**.
 5. Configure speech separately in **Speech & Voice**. The camera is optional and off by default.
 
-The installer checks Python dependencies and WebView2. Runtime/model downloads require a connection; configured local models can run without a hosted model API. Rust/Node build tools are for development, not normal portable startup. The manifest-selected EXE and Python services are both part of the application.
+The installer checks Python dependencies and WebView2. Runtime and model downloads require a connection; configured local models can run without a hosted model API. Rust and Node build tools are for development, not normal portable startup. The manifest-selected EXE and Python services are both part of the application.
 
-## Capabilities and limits
+## Models and speech
 
-- Common cloud/local chat model selection, tool catalogue and approval flow across Chat and Files & Tools.
-- Windows drives/WSL workspaces, editor context, file attachments and an uploaded document library.
-- Explicit embedding/RAG, source citations and approved index rebuilds.
-- Configured LM Studio, Ollama, managed llama.cpp, compatible endpoints and MCP connections.
-- Separate recognition, synthesis-model and speaker settings; engine-specific controls and model resources.
-- Owned command process cleanup, utility discovery/execution and controlled installation settings.
+<p align="center">
+  <img src=".github/assets/models-and-speech.svg" alt="Models, providers and speech: cloud and local chat models share one catalogue while speech recognition, synthesis and speakers stay separate" width="880" />
+</p>
 
-Model modalities, tools, runtimes and credentials determine what is usable. Installed/downloadable does not imply universal compatibility. Current limitations are documented rather than advertised as completed features.
+- **Models & Providers** selects shared chat defaults and independent autocomplete models; **Integrations** owns connections and OS keyring credentials.
+- **Vulkan/GPU execution** is preferred where supported (`llama.cpp`, Supertonic `audio.cpp`); CPU-only engines such as Piper ONNX stay explicitly labelled and opt-in.
+- **Speech** keeps recognition (STT), synthesis model (TTS) and speaker selection separate, with global `F4` (microphone), `F7` (pause/resume) and `F9` (stop speech) controls.
+
+See [Models](docs/MODELS.md), [native download contract](docs/MODEL_DOWNLOADS.md) and [Speech](docs/SPEECH.md) for runtime limits and hardware preflight behavior.
+
+## Approvals and boundaries
+
+<p align="center">
+  <img src=".github/assets/safety-and-approvals.svg" alt="Jarvis safety boundaries: Explicit Approvals, Path Boundaries, Safe Compaction and Process Cleanup" width="880" />
+</p>
+
+- Mutating file operations, shell/utility commands, workspace/terminal RAG imports and MCP tool calls require explicit user approval; models cannot self-approve pending actions.
+- Canonical workspace boundaries, read-before-edit checks, protected secret/credential path rules and OS keyring references apply uniformly across cloud and local models.
+- Large older tool outputs compact safely in outgoing model context and remain recoverable via `tool_result_read` without losing saved history or replaying side effects.
+
+## How it works
+
+<p align="center">
+  <img src=".github/assets/architecture.svg" alt="How Jarvis fits together: START.cmd launches the manifest-selected Tauri desktop host over private stdio to local_mode.desktop_host, coordinating React surfaces, Rust native modules, Python services and local or cloud runtimes" width="880" />
+</p>
+
+`START.cmd` → `launch_local.py` → manifest-selected Tauri desktop → private stdio bridge → `local_mode.desktop_host`. See [Architecture](docs/ARCHITECTURE.md) for module ownership, execution invariants and state layout.
 
 ## Documentation
 
@@ -29,13 +76,14 @@ Model modalities, tools, runtimes and credentials determine what is usable. Inst
 - [Setup and diagnostics](docs/SETUP.md)
 - [CLI and environment](docs/CLI.md)
 - [Architecture](docs/ARCHITECTURE.md)
+- [Models and managed downloads](docs/MODELS.md) · [Speech and voice](docs/SPEECH.md)
 - [Open issues and unfinished work](docs/ECOSYSTEM_ROADMAP.md)
 - [Localization audit](docs/LOCALIZATION_AUDIT.md)
 - [Verified source and portable provenance](docs/VERIFICATION_CURRENT.md)
 - [Development and review workflow](docs/DEVELOPMENT.md)
 - [Third-party notices](docs/THIRD_PARTY.md)
 
-English is the documentation/source interface language. Russian and future interface translations belong in separate catalogs; remaining runtime translation gaps are tracked in the audit. Do not distribute credentials, private chats, uploaded files or model caches with the repository.
+English is the documentation and source interface language. Russian and future interface translations belong in separate catalogs; remaining runtime translation gaps are tracked in the audit. Do not distribute credentials, private chats, uploaded files or model caches with the repository.
 
 ## Development and distribution
 

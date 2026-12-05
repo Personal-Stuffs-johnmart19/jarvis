@@ -1,3 +1,7 @@
+<p align="center">
+  <img src="../.github/assets/hero.svg" alt="Jarvis: Windows desktop assistant with shared chat, files, editor, terminals, tools and voice" width="880" />
+</p>
+
 # Jarvis documentation
 
 Documentation has one English source. Translations belong in application locale catalogs, not parallel copies of technical guides. This tree contains maintained operating instructions and open issues; private recovery notes, superseded audits and completed task diaries are not part of the public repository.

@@ -1,0 +1,103 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 880 200" width="880" height="200" role="img" aria-label="Jarvis: Windows desktop assistant with shared chat, files, editor, terminals, tools and voice">
+  <title>Jarvis</title>
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#0b1324"/>
+      <stop offset="55%" stop-color="#101c34"/>
+      <stop offset="100%" stop-color="#0e172c"/>
+    </linearGradient>
+    <linearGradient id="accentBar" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#38bdf8"/>
+      <stop offset="40%" stop-color="#60a5fa"/>
+      <stop offset="72%" stop-color="#818cf8"/>
+      <stop offset="100%" stop-color="#7fe4ca"/>
+    </linearGradient>
+    <radialGradient id="glowL" cx="9%" cy="45%" r="38%">
+      <stop offset="0%" stop-color="#38bdf8" stop-opacity="0.24"/>
+      <stop offset="100%" stop-color="#38bdf8" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="glowR" cx="94%" cy="95%" r="42%">
+      <stop offset="0%" stop-color="#818cf8" stop-opacity="0.16"/>
+      <stop offset="100%" stop-color="#818cf8" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="orbCore" cx="42%" cy="38%" r="58%">
+      <stop offset="0%" stop-color="#e0f2fe"/>
+      <stop offset="28%" stop-color="#38bdf8"/>
+      <stop offset="68%" stop-color="#4f46e5"/>
+      <stop offset="100%" stop-color="#1e1b4b"/>
+    </radialGradient>
+    <linearGradient id="orbRibbonA" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#e0f2fe" stop-opacity="0.9"/>
+      <stop offset="50%" stop-color="#7dd3fc" stop-opacity="0.55"/>
+      <stop offset="100%" stop-color="#a78bfa" stop-opacity="0.85"/>
+    </linearGradient>
+    <linearGradient id="orbRibbonB" x1="1" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#c4b5fd" stop-opacity="0.85"/>
+      <stop offset="55%" stop-color="#38bdf8" stop-opacity="0.55"/>
+      <stop offset="100%" stop-color="#7fe4ca" stop-opacity="0.8"/>
+    </linearGradient>
+    <pattern id="grid" width="24" height="24" patternUnits="userSpaceOnUse">
+      <path d="M 24 0 L 0 0 0 24" fill="none" stroke="#243654" stroke-width="0.7" opacity="0.5"/>
+    </pattern>
+    <filter id="orbBlur" x="-40%" y="-40%" width="180%" height="180%">
+      <feGaussianBlur stdDeviation="5"/>
+    </filter>
+    <clipPath id="orbClip">
+      <circle cx="48" cy="48" r="34"/>
+    </clipPath>
+  </defs>
+
+  <rect width="880" height="200" rx="12" fill="url(#bg)"/>
+  <rect width="880" height="200" rx="12" fill="url(#grid)"/>
+  <rect width="880" height="200" rx="12" fill="url(#glowL)"/>
+  <rect width="880" height="200" rx="12" fill="url(#glowR)"/>
+  <rect x="0.75" y="0.75" width="878.5" height="198.5" rx="11.25" fill="none" stroke="#293d60" stroke-width="1.5"/>
+  <rect x="1" y="1" width="878" height="3.5" rx="1.75" fill="url(#accentBar)"/>
+
+  <!-- Emblem: luminous glass voice orb inspired by Jarvis's application icon -->
+  <g transform="translate(30 30)">
+    <rect width="96" height="96" rx="14" fill="#13213c" stroke="#2f4770" stroke-width="1.5"/>
+    <circle cx="48" cy="48" r="34" fill="#38bdf8" opacity="0.32" filter="url(#orbBlur)"/>
+    <circle cx="48" cy="48" r="34" fill="url(#orbCore)"/>
+    <g clip-path="url(#orbClip)">
+      <path d="M12 36 C28 16, 62 22, 84 44 C66 56, 36 52, 12 36 Z" fill="url(#orbRibbonA)" opacity="0.78"/>
+      <path d="M14 60 C34 42, 62 46, 84 26 C78 58, 48 76, 14 60 Z" fill="url(#orbRibbonB)" opacity="0.72"/>
+      <ellipse cx="38" cy="33" rx="14" ry="8" transform="rotate(-24 38 33)" fill="#ffffff" opacity="0.38"/>
+    </g>
+    <circle cx="48" cy="48" r="34" fill="none" stroke="#abc3ff" stroke-opacity="0.55" stroke-width="1.4"/>
+  </g>
+
+  <g font-family="Segoe UI, -apple-system, BlinkMacSystemFont, Inter, Arial, sans-serif">
+    <text x="148" y="70" fill="#e9efff" font-size="36" font-weight="800" letter-spacing="-0.5">Jarvis</text>
+    <rect x="266" y="46" width="132" height="24" rx="12" fill="#38bdf8" fill-opacity="0.14" stroke="#38bdf8" stroke-opacity="0.55"/>
+    <text x="332" y="62" fill="#7dd3fc" font-size="11" font-weight="700" text-anchor="middle">WINDOWS DESKTOP</text>
+    <rect x="406" y="46" width="118" height="24" rx="12" fill="#7fe4ca" fill-opacity="0.12" stroke="#7fe4ca" stroke-opacity="0.5"/>
+    <text x="465" y="62" fill="#7fe4ca" font-size="11" font-weight="700" text-anchor="middle">MIT · APACHE-2.0</text>
+    <text x="148" y="98" fill="#cbd8f0" font-size="14.5">Desktop assistant with shared chat, files, editor, terminals, tools and voice.</text>
+    <text x="148" y="119" fill="#8ea3c4" font-size="12.5">React &amp; TypeScript inside Tauri — one capability catalogue, approval flow and memory across cloud and local models.</text>
+  </g>
+
+  <line x1="30" y1="142" x2="850" y2="142" stroke="#243858" stroke-width="1"/>
+
+  <g font-family="Segoe UI, -apple-system, BlinkMacSystemFont, Inter, Arial, sans-serif" font-size="11.5" font-weight="600">
+    <rect x="30" y="154" width="148" height="30" rx="7" fill="#152440" stroke="#2b4166"/>
+    <circle cx="45" cy="169" r="4" fill="#38bdf8"/>
+    <text x="56" y="173" fill="#e2ebff">Tauri · React 19</text>
+
+    <rect x="188" y="154" width="164" height="30" rx="7" fill="#152440" stroke="#2b4166"/>
+    <circle cx="203" cy="169" r="4" fill="#abc3ff"/>
+    <text x="214" y="173" fill="#e2ebff">Cloud &amp; Local LLMs</text>
+
+    <rect x="362" y="154" width="154" height="30" rx="7" fill="#152440" stroke="#2b4166"/>
+    <circle cx="377" cy="169" r="4" fill="#7fe4ca"/>
+    <text x="388" y="173" fill="#e2ebff">Files · Editor · PTY</text>
+
+    <rect x="526" y="154" width="162" height="30" rx="7" fill="#152440" stroke="#2b4166"/>
+    <circle cx="541" cy="169" r="4" fill="#a78bfa"/>
+    <text x="552" y="173" fill="#e2ebff">Voice · Speech · RAG</text>
+
+    <rect x="698" y="154" width="152" height="30" rx="7" fill="#152440" stroke="#2b4166"/>
+    <circle cx="713" cy="169" r="4" fill="#fbbf24"/>
+    <text x="724" y="173" fill="#e2ebff">Native MCP · Tools</text>
+  </g>
+</svg>

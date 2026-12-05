@@ -1,0 +1,84 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 880 285" width="880" height="285" role="img" aria-label="Jarvis surfaces: Chat and Voice, Files and Editor, Terminals and Utilities, Models and Providers, Documents and RAG, Integrations and MCP">
+  <title>Jarvis surfaces and capabilities</title>
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#0b1324"/>
+      <stop offset="100%" stop-color="#101c34"/>
+    </linearGradient>
+    <linearGradient id="accentBar" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#38bdf8"/>
+      <stop offset="40%" stop-color="#60a5fa"/>
+      <stop offset="72%" stop-color="#818cf8"/>
+      <stop offset="100%" stop-color="#7fe4ca"/>
+    </linearGradient>
+    <pattern id="grid" width="24" height="24" patternUnits="userSpaceOnUse">
+      <path d="M 24 0 L 0 0 0 24" fill="none" stroke="#243654" stroke-width="0.7" opacity="0.45"/>
+    </pattern>
+  </defs>
+
+  <rect width="880" height="285" rx="12" fill="url(#bg)"/>
+  <rect width="880" height="285" rx="12" fill="url(#grid)"/>
+  <rect x="0.75" y="0.75" width="878.5" height="283.5" rx="11.25" fill="none" stroke="#293d60" stroke-width="1.5"/>
+  <rect x="1" y="1" width="878" height="3.5" rx="1.75" fill="url(#accentBar)"/>
+
+  <g font-family="Segoe UI, -apple-system, BlinkMacSystemFont, Inter, Arial, sans-serif">
+    <text x="30" y="40" fill="#e9efff" font-size="18" font-weight="800">One assistant across every surface</text>
+    <text x="850" y="40" fill="#8ea3c4" font-size="12" text-anchor="end">Shared model selection, tools, approvals and history</text>
+
+    <!-- Row 1 -->
+    <g transform="translate(30 58)">
+      <rect width="264" height="96" rx="9" fill="#152440" stroke="#2b4166"/>
+      <rect x="0" y="14" width="3" height="68" rx="1.5" fill="#38bdf8"/>
+      <text x="16" y="28" fill="#e9efff" font-size="13.5" font-weight="700">Chat &amp; Voice</text>
+      <text x="16" y="49" fill="#cbd8f0" font-size="11.5">Unified conversation across Chat</text>
+      <text x="16" y="65" fill="#cbd8f0" font-size="11.5">and Files &amp; Tools; F4 mic, F7 pause,</text>
+      <text x="16" y="81" fill="#8ea3c4" font-size="11">F9 stop · saved sessions &amp; token meter</text>
+    </g>
+
+    <g transform="translate(308 58)">
+      <rect width="264" height="96" rx="9" fill="#152440" stroke="#2b4166"/>
+      <rect x="0" y="14" width="3" height="68" rx="1.5" fill="#7fe4ca"/>
+      <text x="16" y="28" fill="#e9efff" font-size="13.5" font-weight="700">Files &amp; Editor</text>
+      <text x="16" y="49" fill="#cbd8f0" font-size="11.5">Windows drives &amp; WSL workspaces,</text>
+      <text x="16" y="65" fill="#cbd8f0" font-size="11.5">CodeMirror editor with live unsaved</text>
+      <text x="16" y="81" fill="#8ea3c4" font-size="11">buffer context &amp; interactive AI diff tabs</text>
+    </g>
+
+    <g transform="translate(586 58)">
+      <rect width="264" height="96" rx="9" fill="#152440" stroke="#2b4166"/>
+      <rect x="0" y="14" width="3" height="68" rx="1.5" fill="#fbbf24"/>
+      <text x="16" y="28" fill="#e9efff" font-size="13.5" font-weight="700">Terminals &amp; Utilities</text>
+      <text x="16" y="49" fill="#cbd8f0" font-size="11.5">Embedded Ghostty PTY, persistent</text>
+      <text x="16" y="65" fill="#cbd8f0" font-size="11.5">agent shell, owned Job Object cleanup,</text>
+      <text x="16" y="81" fill="#8ea3c4" font-size="11">archives &amp; controlled tool installs</text>
+    </g>
+
+    <!-- Row 2 -->
+    <g transform="translate(30 168)">
+      <rect width="264" height="96" rx="9" fill="#152440" stroke="#2b4166"/>
+      <rect x="0" y="14" width="3" height="68" rx="1.5" fill="#abc3ff"/>
+      <text x="16" y="28" fill="#e9efff" font-size="13.5" font-weight="700">Models &amp; Providers</text>
+      <text x="16" y="49" fill="#cbd8f0" font-size="11.5">Cloud AI SDK + shared Google broker,</text>
+      <text x="16" y="65" fill="#cbd8f0" font-size="11.5">LM Studio, Ollama, managed llama.cpp</text>
+      <text x="16" y="81" fill="#8ea3c4" font-size="11">&amp; custom OpenAI-compatible endpoints</text>
+    </g>
+
+    <g transform="translate(308 168)">
+      <rect width="264" height="96" rx="9" fill="#152440" stroke="#2b4166"/>
+      <rect x="0" y="14" width="3" height="68" rx="1.5" fill="#a78bfa"/>
+      <text x="16" y="28" fill="#e9efff" font-size="13.5" font-weight="700">Documents &amp; RAG</text>
+      <text x="16" y="49" fill="#cbd8f0" font-size="11.5">Local file attachments, SQLite</text>
+      <text x="16" y="65" fill="#cbd8f0" font-size="11.5">document library, explicit embedding,</text>
+      <text x="16" y="81" fill="#8ea3c4" font-size="11">source citations &amp; approved rebuilds</text>
+    </g>
+
+    <g transform="translate(586 168)">
+      <rect width="264" height="96" rx="9" fill="#152440" stroke="#2b4166"/>
+      <rect x="0" y="14" width="3" height="68" rx="1.5" fill="#60a5fa"/>
+      <text x="16" y="28" fill="#e9efff" font-size="13.5" font-weight="700">Integrations &amp; MCP</text>
+      <text x="16" y="49" fill="#cbd8f0" font-size="11.5">Native rmcp stdio &amp; HTTP clients</text>
+      <text x="16" y="65" fill="#cbd8f0" font-size="11.5">with per-tool policies, Chrome/CDP</text>
+      <text x="16" y="81" fill="#8ea3c4" font-size="11">browser automation &amp; optional Telegram</text>
+    </g>
+  </g>
+</svg>

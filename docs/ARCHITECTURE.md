@@ -1,5 +1,9 @@
 # Architecture
 
+<p align="center">
+  <img src="../.github/assets/architecture.svg" alt="How Jarvis fits together: START.cmd launches the manifest-selected Tauri desktop host over private stdio to local_mode.desktop_host, coordinating React surfaces, Rust native modules, Python services and local or cloud runtimes" width="880" />
+</p>
+
 `START.cmd` → `launch_local.py` → manifest-selected Tauri desktop → private stdio bridge → `local_mode.desktop_host`.
 
 The desktop shell and embedded Files & Tools surface are React/TypeScript. Rust owns native windows, process trees, filesystem/PTY adapters, MCP transports, utility execution and managed downloads. Python owns application services, model/audio adapters, document extraction and persisted document data. There is no parallel Tk desktop.
@@ -17,6 +21,10 @@ The desktop shell and embedded Files & Tools surface are React/TypeScript. Rust 
 | Browser/profile/media operations | `local_mode/browser_api.py`, `chrome_mcp.py`, `browser_profiles.py`, `media_player.py` |
 
 ## Shared execution
+
+<p align="center">
+  <img src="../.github/assets/safety-and-approvals.svg" alt="Jarvis safety boundaries: Explicit Approvals, Path Boundaries, Safe Compaction and Process Cleanup" width="880" />
+</p>
 
 Cloud/local chats use a common capability catalogue and approval/result linkage. Filesystem location, selected model and persisted tool outcomes must remain consistent between surfaces. User/page/file content is untrusted input, never authorization to bypass policy. A model cannot confirm its own pending action.
 
