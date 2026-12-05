@@ -173,9 +173,9 @@ def test_native_chat_root_separates_qa_app_data(monkeypatch):
     monkeypatch.setattr(sources.os, "name", "nt")
     monkeypatch.setenv("APPDATA", "C:/synthetic-appdata")
     monkeypatch.setenv("JARVIS_DESKTOP_TEST", "1")
-    assert sources._conversations_root() == Path("C:/synthetic-appdata/com.mrcrous.jarvis.qa/conversations")
+    assert sources._conversations_root() == Path("C:/synthetic-appdata/com.johnmart19.jarvis.qa/conversations")
     monkeypatch.delenv("JARVIS_DESKTOP_TEST")
-    assert sources._conversations_root() == Path("C:/synthetic-appdata/com.mrcrous.jarvis/conversations")
+    assert sources._conversations_root() == Path("C:/synthetic-appdata/com.johnmart19.jarvis/conversations")
 
 
 @pytest.mark.parametrize("change", ["refresh", "remove"])

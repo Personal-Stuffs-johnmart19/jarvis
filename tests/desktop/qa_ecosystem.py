@@ -111,7 +111,7 @@ if os.environ.get("JARVIS_QA_EXECUTABLE"):
     # Launch the fixed repository-owned path, never the environment-derived value.
     exe = allowed.resolve(strict=True)
 log = (fixture / "host.log" if pc_status else root / ".cache/shared-native.log").open("w", encoding="utf8")
-prefs_path = Path(os.environ["APPDATA"]) / ("com.mrcrous.jarvis.qa" + ("." + qa_profile if qa_profile else "")) / "terax-settings.json"
+prefs_path = Path(os.environ["APPDATA"]) / ("com.johnmart19.jarvis.qa" + ("." + qa_profile if qa_profile else "")) / "terax-settings.json"
 original_prefs = prefs_path.read_bytes() if prefs_path.exists() else None
 settings = json.loads(original_prefs or b"{}")
 settings.update({"lmstudioBaseURL":os.environ["JARVIS_QA_MODEL_BASE"],"lmstudioModelId":"google/gemma-4-e4b","defaultModelId":"gemini-3.5-flash-lite","ollamaBaseURL":os.environ["JARVIS_QA_MODEL_BASE"],"ollamaModelId":"qa-loaded","whispercppBaseURL":os.environ["JARVIS_QA_MODEL_BASE"].removesuffix("/v1")+"/stt-ready"})
@@ -198,7 +198,7 @@ try:
         page.get_by_role("button", name="Chat", exact=True).wait_for()
         if qa_profile:
             config_path = page.evaluate("()=>window.__JARVIS_NATIVE__.core.invoke('plugin:path|resolve_directory',{directory:13})")
-            assert Path(config_path).name == "com.mrcrous.jarvis.qa." + qa_profile, "QA host lacks isolated profile support"
+            assert Path(config_path).name == "com.johnmart19.jarvis.qa." + qa_profile, "QA host lacks isolated profile support"
         if pc_status:
             from qa_pc_status import run_pc_status, builtin_qa_suggestions
             with builtin_qa_suggestions(root):

@@ -38,7 +38,7 @@ process = subprocess.Popen(
 )
 
 # The native store is QA-only. Restore its metadata after using a unique fixture session.
-metadata=Path(os.environ['APPDATA'])/'com.mrcrous.jarvis.qa/terax-ai-sessions.json'
+metadata=Path(os.environ['APPDATA'])/'com.johnmart19.jarvis.qa/terax-ai-sessions.json'
 original=metadata.read_bytes() if metadata.exists() else None
 fixture_id='layout-'+uuid.uuid4().hex
 try:

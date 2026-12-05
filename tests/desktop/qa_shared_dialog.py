@@ -43,7 +43,7 @@ log = (root / ".cache/shared-native.log").open("w", encoding="utf8")
 process = subprocess.Popen(
     [str(exe)], cwd=root, env=env, stdout=log, stderr=log, creationflags=0x08000000
 )
-prefs_path = Path(os.environ["APPDATA"]) / "com.mrcrous.jarvis.qa/terax-settings.json"
+prefs_path = Path(os.environ["APPDATA"]) / "com.johnmart19.jarvis.qa/terax-settings.json"
 original_prefs = prefs_path.read_bytes() if prefs_path.exists() else None
 snapshot = None
 try:

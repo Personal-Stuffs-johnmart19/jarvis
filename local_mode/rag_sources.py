@@ -110,12 +110,12 @@ def ingest_workspace(path: str, workspace: str, name: str = "") -> dict:
 
 
 def _conversations_root() -> Path:
-    # Matches Tauri's com.mrcrous.jarvis app_data_dir on Windows. The model
+    # Matches Tauri's com.johnmart19.jarvis app_data_dir on Windows. The model
     # cannot provide an arbitrary chat storage directory or manufacture turns.
     base = os.environ.get("APPDATA")
     if os.name != "nt" or not base:
         raise ValueError("Saved desktop chat retrieval is available on Windows only")
-    identifier = "com.mrcrous.jarvis.qa" if os.getenv("JARVIS_DESKTOP_TEST") == "1" else "com.mrcrous.jarvis"
+    identifier = "com.johnmart19.jarvis.qa" if os.getenv("JARVIS_DESKTOP_TEST") == "1" else "com.johnmart19.jarvis"
     return Path(base) / identifier / "conversations"
 
 

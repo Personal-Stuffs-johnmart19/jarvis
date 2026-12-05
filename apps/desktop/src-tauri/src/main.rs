@@ -16,7 +16,7 @@ use tauri::{
 use tauri_plugin_global_shortcut::{GlobalShortcutExt, ShortcutState};
 
 fn qa_profile_identifier(profile: Option<&str>) -> Result<String, &'static str> {
-    let base = "com.mrcrous.jarvis.qa";
+    let base = "com.johnmart19.jarvis.qa";
     match profile {
         None => Ok(base.into()),
         Some(value) if value.len() == 32 && value.bytes().all(|c| c.is_ascii_hexdigit()) =>
@@ -31,14 +31,14 @@ mod qa_profile_tests {
 
     #[test]
     fn existing_qa_profile_remains_the_default() {
-        assert_eq!(qa_profile_identifier(None).unwrap(), "com.mrcrous.jarvis.qa");
+        assert_eq!(qa_profile_identifier(None).unwrap(), "com.johnmart19.jarvis.qa");
     }
 
     #[test]
     fn a_valid_uuid_suffix_owns_a_distinct_profile() {
         let profile = "0123456789abcdef0123456789abcdef";
         assert_eq!(qa_profile_identifier(Some(profile)).unwrap(),
-            format!("com.mrcrous.jarvis.qa.{profile}"));
+            format!("com.johnmart19.jarvis.qa.{profile}"));
     }
 
     #[test]

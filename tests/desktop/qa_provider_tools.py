@@ -254,7 +254,7 @@ def run(args):
             fixture_saved = True
             suggestions.write_text(json.dumps({"version": 1, "items": [
                 {"label": QA_QUERY, "prompt": QA_RESULT}]}), encoding="utf-8")
-        expected_profile = "com.mrcrous.jarvis.qa." + profile
+        expected_profile = "com.johnmart19.jarvis.qa." + profile
         report["qa_isolation"] = {"profile": expected_profile, "identity_verified": False}
         process = subprocess.Popen([str(ROOT / "desktop-bin" / manifest["file"])],
             cwd=ROOT, env=env, stdout=log, stderr=log,
