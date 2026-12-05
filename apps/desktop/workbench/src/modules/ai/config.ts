@@ -215,6 +215,16 @@ export type ModelInfo = {
 export const MODELS = [
   // ── OpenAI ────────────────────────────────────────────────────────────────
   {
+    id: "gpt-6-astra",
+    provider: "openai",
+    label: "GPT-6 Astra",
+    hint: "Flagship",
+    description: "Latest and greatest OpenAI model.",
+    capabilities: { intelligence: 5, speed: 4, cost: 1 },
+    tags: ["vision", "reasoning", "tools", "coding"],
+    supportsTemperature: false,
+  },
+  {
     id: "gpt-5.6",
     provider: "openai",
     label: "GPT-5.6 Sol",
@@ -483,9 +493,9 @@ export const MODELS = [
     tags: ["reasoning", "tools", "coding"],
   },
   {
-    id: "deepseek-v4-flash",
+    id: "deepseek-flash",
     provider: "deepseek",
-    label: "DeepSeek V4 Flash",
+    label: "DeepSeek V4.1 Flash",
     hint: "Fast",
     description: "Cheap and fast everyday tier.",
     capabilities: { intelligence: 4, speed: 5, cost: 5 },
@@ -559,7 +569,16 @@ export const MODELS = [
     tags: ["tools", "coding"],
   },
 
-  // ── Groq (autocomplete-tier) ──────────────────────────────────────────────
+  // ── Groq ──────────────────────────────────────────────────────────────────
+  {
+    id: "openai/gpt-oss-120b",
+    provider: "groq",
+    label: "GPT-OSS 120B",
+    hint: "Balanced",
+    description: "Deep reasoning and tool use with fast Groq inference.",
+    capabilities: { intelligence: 4, speed: 4, cost: 3 },
+    tags: ["tools", "coding", "reasoning"],
+  },
   {
     id: "openai/gpt-oss-20b",
     provider: "groq",
@@ -570,6 +589,15 @@ export const MODELS = [
     tags: ["tools", "coding"],
   },
   {
+    id: "qwen/qwen3.8-27b",
+    provider: "groq",
+    label: "Qwen 3.8 27B",
+    hint: "Fast",
+    description: "Fast open model by Alibaba.",
+    capabilities: { intelligence: 3, speed: 5, cost: 2 },
+    tags: ["tools", "coding", "vision", "reasoning"],
+  },
+  {
     id: "llama-3.3-70b-versatile",
     provider: "groq",
     label: "Llama 3.3 70B",
@@ -577,15 +605,6 @@ export const MODELS = [
     description: "Fast and broadly capable.",
     capabilities: { intelligence: 4, speed: 5, cost: 5 },
     tags: ["tools"],
-  },
-  {
-    id: "deepseek-r1-distill-llama-70b",
-    provider: "groq",
-    label: "DeepSeek R1 Distill 70B",
-    hint: "Thinking",
-    description: "Reasoning-distilled Llama on Groq.",
-    capabilities: { intelligence: 4, speed: 5, cost: 5 },
-    tags: ["reasoning", "tools"],
   },
 
   // ── OpenRouter (gateway; model id is user-supplied at runtime) ────────────
@@ -1049,6 +1068,7 @@ export const MODEL_CONTEXT_LIMITS: Record<string, number> = {
   "gemini-3.6-flash": 1_000_000,
   "gemini-3.5-flash-lite": 1_000_000,
   "gemini-3.1-flash-lite": 1_000_000,
+  "gpt-6-astra": 1_050_000,
   "gpt-5.6": 1_050_000,
   "gpt-5.6-terra": 1_050_000,
   "gpt-5.6-luna": 1_050_000,
@@ -1072,14 +1092,15 @@ export const MODEL_CONTEXT_LIMITS: Record<string, number> = {
   "grok-4.3": 1_000_000,
   "grok-build-0.1": 256_000,
   "deepseek-v4-pro": 1_000_000,
-  "deepseek-v4-flash": 1_000_000,
+  "deepseek-flash": 1_000_000,
   "deepseek-reasoner": 128_000,
   "gpt-oss-120b": 128_000,
   "llama3.3-70b": 128_000,
   "qwen-3-32b": 32_000,
+  "openai/gpt-oss-120b": 131_072,
   "openai/gpt-oss-20b": 128_000,
   "llama-3.3-70b-versatile": 128_000,
-  "deepseek-r1-distill-llama-70b": 128_000,
+  "qwen/qwen3.8-27b": 131_072,
   "openrouter-custom": 256_000,
   "openai-compatible-custom": 128_000,
   "lmstudio-local": 32_000,
@@ -1109,6 +1130,7 @@ export type ModelPricing = {
 };
 
 export const MODEL_PRICING: Record<string, ModelPricing> = {
+  "gpt-6-astra": { input: 10, output: 50 },
   "gpt-5.6": { input: 5, output: 30, cacheRead: 0.5 },
   "gpt-5.6-terra": { input: 2.5, output: 15, cacheRead: 0.25 },
   "gpt-5.6-luna": { input: 1, output: 6, cacheRead: 0.1 },
@@ -1132,7 +1154,7 @@ export const MODEL_PRICING: Record<string, ModelPricing> = {
   "grok-4.3": { input: 1.25, output: 2.5 },
   "grok-build-0.1": { input: 1, output: 2 },
   "deepseek-v4-pro": { input: 0.28, output: 1.1, cacheRead: 0.028 },
-  "deepseek-v4-flash": { input: 0.07, output: 0.27, cacheRead: 0.007 },
+  "deepseek-flash": { input: 0.07, output: 0.27, cacheRead: 0.007 },
   "deepseek-reasoner": { input: 0.55, output: 2.19, cacheRead: 0.14 },
 };
 
@@ -1190,7 +1212,7 @@ export const DEFAULT_AUTOCOMPLETE_MODEL: Partial<Record<ProviderId, string>> = {
   anthropic: "claude-haiku-4-5",
   google: "gemini-3.5-flash-lite",
   xai: "grok-4.3",
-  deepseek: "deepseek-v4-flash",
+  deepseek: "deepseek-flash",
   openrouter: "openai/gpt-5.4-mini",
   "openai-compatible": "",
 };
@@ -1291,9 +1313,11 @@ const LITE_SYSTEM_PROMPT_MODEL_IDS = new Set<string>([
   "claude-haiku-4-5",
   "gemini-2.5-flash",
   "gemini-3-flash-preview",
-  "deepseek-v4-flash",
+  "deepseek-flash",
   "gpt-oss-120b",
   "openai/gpt-oss-20b",
+  "openai/gpt-oss-120b",
+  "qwen/qwen3.8-27b",
   "llama3.3-70b",
   "llama-3.3-70b-versatile",
   "qwen-3-32b",

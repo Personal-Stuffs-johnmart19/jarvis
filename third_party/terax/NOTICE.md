@@ -1,7 +1,7 @@
 # Terax AI attribution
 
 Source: https://github.com/crynta/terax-ai
-Embedded source and terminal CLI revision: f7bee29d8690aa0afe37ed8b4c94daeb5b0211ad
+Embedded source and terminal CLI revision: 8294501d08f5e875bd28567ec813f5b86e8f7370
 License: Apache-2.0 (included). Upstream copyright notices are retained.
 
 Jarvis compiles adapted Terax frontend/native modules into its main desktop and

@@ -28,10 +28,17 @@ import {
 } from "./terminalWheel";
 
 const DUPLICATE_INPUT_WINDOW_MS = 75;
+const PASTE_READ_TIMEOUT_MS = 3000;
+const MAX_QUEUED_PASTES = 32;
 const MODE_CURSOR_KEYS = 1;
 const MODE_ALTERNATE_SCROLL = 1007;
 
 type InputSource = "keydown" | "beforeinput" | "composition" | "paste";
+
+type QueuedPaste = {
+  readonly cancel: () => void;
+  deliver?: () => void;
+};
 
 export type GhosttyInputControllerOptions = {
   readonly model: GhosttyTerminalModelApi;
@@ -66,8 +73,12 @@ export class GhosttyInputController {
   private readonly keyContext: KeyContext;
   private readonly pressedKeys = new Map<string, KeyEvent>();
   /** Ctrl+V presses waiting on the clipboard: the key may be released before the read ends. */
-  private readonly pasteKeys = new Map<string, { released: boolean }>();
+  private readonly pasteKeys = new Map<
+    string,
+    { released: boolean; mods?: KeyEvent["mods"] }
+  >();
   private readonly wheel = new WheelAccumulator();
+  private readonly pasteQueue = new Set<QueuedPaste>();
   private composing = false;
   private optionKeys = 0;
   private lastData = "";
@@ -169,6 +180,9 @@ export class GhosttyInputController {
   dispose(): void {
     if (this.disposed) return;
     this.disposed = true;
+    for (const entry of this.pasteQueue) entry.cancel();
+    this.pasteQueue.clear();
+    this.pasteKeys.clear();
     this.imeAnchor?.end();
     this.mouse?.dispose();
     this.nativeSelection?.dispose();
@@ -284,11 +298,13 @@ export class GhosttyInputController {
       ? buildKeyEvent(event, Key.V, KeyAction.PRESS, flags)
       : null;
     const encoded = data ? this.options.model.encodeKey(data) : null;
-    const waiting = { released: false };
+    const waiting: { released: boolean; mods?: KeyEvent["mods"] } = {
+      released: false,
+    };
     if (data) this.pasteKeys.set(code, waiting);
-    void readTerminalClipboard().then((text) => {
+    const deliver = (text: string | null) => {
       if (this.pasteKeys.get(code) === waiting) this.pasteKeys.delete(code);
-      if (this.disposed) return;
+      if (this.disposed || text === null) return;
       if (text) {
         this.paste(text);
         return;
@@ -300,7 +316,7 @@ export class GhosttyInputController {
           : encoded,
       );
       // A press that went out as plain text has no release to report.
-      if (encoded[0] !== 0x1b) return;
+      if (this.disposed || encoded[0] !== 0x1b) return;
       if (!waiting.released) {
         this.pressedKeys.set(code, data);
         return;
@@ -308,9 +324,51 @@ export class GhosttyInputController {
       const release = this.options.model.encodeKey({
         ...data,
         action: KeyAction.RELEASE,
+        mods: waiting.mods ?? data.mods,
       });
       if (release.byteLength > 0) this.options.onData(release);
+    };
+
+    if (this.pasteQueue.size === MAX_QUEUED_PASTES) {
+      const oldest = this.pasteQueue.values().next().value;
+      if (oldest) {
+        this.pasteQueue.delete(oldest);
+        oldest.cancel();
+      }
+    }
+    let expire = () => {};
+    const deadline = new Promise<null>((resolve) => {
+      expire = () => resolve(null);
     });
+    const timer = setTimeout(expire, PASTE_READ_TIMEOUT_MS);
+    const entry: QueuedPaste = {
+      cancel: () => {
+        clearTimeout(timer);
+        expire();
+        deliver(null);
+      },
+    };
+    this.pasteQueue.add(entry);
+    const finish = (text: string | null) => {
+      clearTimeout(timer);
+      if (this.pasteQueue.has(entry)) entry.deliver = () => deliver(text);
+      this.drainPastes();
+    };
+    void Promise.race([readTerminalClipboard(), deadline])
+      .catch(() => "")
+      .then(finish);
+  }
+
+  private drainPastes(): void {
+    for (const entry of this.pasteQueue) {
+      if (!entry.deliver) return;
+      this.pasteQueue.delete(entry);
+      try {
+        entry.deliver();
+      } catch (error) {
+        console.error("[terax] terminal paste failed:", error);
+      }
+    }
   }
 
   private encodeKeyDown(
@@ -333,7 +391,10 @@ export class GhosttyInputController {
   private readonly handleKeyUp = (event: KeyboardEvent): void => {
     this.trackOptionKeys(event, false);
     const waiting = this.pasteKeys.get(event.code);
-    if (waiting) waiting.released = true;
+    if (waiting && !waiting.released) {
+      waiting.released = true;
+      waiting.mods = keyModifiers(event, this.kittyFlags());
+    }
     const pressed = this.pressedKeys.get(event.code);
     if (!pressed) return;
     this.pressedKeys.delete(event.code);
