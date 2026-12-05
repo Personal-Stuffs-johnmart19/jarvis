@@ -88,10 +88,15 @@ BLOCKED_PATTERNS = [
     r"\brm\s+-rf\b", r"\brmdir\s+/s\b", r"\bdel\s+/[fqs]",
     r"\bformat\b", r"\bdiskpart\b", r"\bfdisk\b",
     r"\breg\s+(delete|add)\b", r"\bbcdedit\b",
-    r"\bnet\s+localgroup\b",
+    r"\bnet\s+(localgroup|user)\b",
     r"\bshutdown\b", r"\brestart-computer\b",
     r"\bstop-process\b", r"\bkill\s+-9\b", r"\btaskkill\b",
     r"\beval\b", r"\b__import__\b",
+    r"(?:^|\s)-enc(odedcommand)?\b",
+    r"\bcertutil(\.exe)?\s+-(urlcache|decode)",
+    r"\bbitsadmin(\.exe)?\b",
+    r"\bdownloadstring\b",
+    r"\bvssadmin(\.exe)?\b",
 ]
 _BLOCKED_RE = re.compile("|".join(BLOCKED_PATTERNS), re.IGNORECASE)
 
