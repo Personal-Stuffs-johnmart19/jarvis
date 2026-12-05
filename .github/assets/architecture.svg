@@ -1,4 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 880 350" width="880" height="350" role="img" aria-label="How Jarvis fits together: START.cmd launches the manifest-selected Tauri desktop host over private stdio to local_mode.desktop_host, coordinating React surfaces, Rust native modules, Python services and local or cloud runtimes">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 360" width="960" height="360" role="img" aria-label="How Jarvis fits together: START.cmd launches the manifest-selected Tauri desktop host over private stdio to local_mode.desktop_host, coordinating React surfaces, Rust native modules, Python services and local or cloud runtimes">
   <title>How Jarvis fits together</title>
   <defs>
     <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
@@ -19,112 +19,112 @@
     </marker>
   </defs>
 
-  <rect width="880" height="350" rx="12" fill="url(#bg)"/>
-  <rect width="880" height="350" rx="12" fill="url(#grid)"/>
-  <rect x="0.75" y="0.75" width="878.5" height="348.5" rx="11.25" fill="none" stroke="#293d60" stroke-width="1.5"/>
-  <rect x="1" y="1" width="878" height="3.5" rx="1.75" fill="url(#accentBar)"/>
+  <rect width="960" height="360" rx="12" fill="url(#bg)"/>
+  <rect width="960" height="360" rx="12" fill="url(#grid)"/>
+  <rect x="0.75" y="0.75" width="958.5" height="358.5" rx="11.25" fill="none" stroke="#293d60" stroke-width="1.5"/>
+  <rect x="1" y="1" width="958" height="3.5" rx="1.75" fill="url(#accentBar)"/>
 
   <g font-family="Segoe UI, -apple-system, BlinkMacSystemFont, Inter, Arial, sans-serif">
     <text x="30" y="42" fill="#e9efff" font-size="18" font-weight="800">How Jarvis fits together</text>
-    <text x="850" y="42" fill="#8ea3c4" font-size="12" text-anchor="end">Manifest-selected Tauri host and Python services over private stdio</text>
+    <text x="930" y="42" fill="#8ea3c4" font-size="12" text-anchor="end">Manifest-selected Tauri host and Python services over private stdio</text>
 
     <g font-size="10.5" font-weight="700" fill="#8ea3c4" letter-spacing="0.6">
       <text x="30" y="72">1 · LAUNCH</text>
-      <text x="236" y="72">2 · REACT SURFACES</text>
-      <text x="442" y="72">3 · NATIVE RUST HOST</text>
-      <text x="648" y="72">4 · PYTHON &amp; RUNTIMES</text>
+      <text x="246" y="72">2 · REACT SURFACES</text>
+      <text x="462" y="72">3 · NATIVE RUST HOST</text>
+      <text x="698" y="72">4 · PYTHON &amp; RUNTIMES</text>
     </g>
 
-    <!-- Column 1: Launch -->
+    <!-- Column 1: Launch (width 192) -->
     <g transform="translate(30 82)">
-      <rect width="182" height="72" rx="9" fill="#152440" stroke="#2b4166"/>
-      <text x="14" y="24" fill="#e9efff" font-size="13.5" font-weight="700">Entrypoints</text>
-      <text x="14" y="44" fill="#cbd8f0" font-size="11.5" font-family="Consolas, Menlo, monospace">INSTALL.cmd</text>
-      <text x="14" y="60" fill="#cbd8f0" font-size="11.5" font-family="Consolas, Menlo, monospace">START.cmd</text>
+      <rect width="192" height="72" rx="9" fill="#152440" stroke="#2b4166"/>
+      <text x="14" y="24" fill="#e9efff" font-size="13" font-weight="700">Entrypoints</text>
+      <text x="14" y="44" fill="#cbd8f0" font-size="11" font-family="Consolas, Menlo, monospace">INSTALL.cmd</text>
+      <text x="14" y="60" fill="#cbd8f0" font-size="11" font-family="Consolas, Menlo, monospace">START.cmd</text>
     </g>
     <g transform="translate(30 168)">
-      <rect width="182" height="114" rx="9" fill="#152440" stroke="#2b4166"/>
-      <text x="14" y="24" fill="#e9efff" font-size="13.5" font-weight="700">Portable Bootstrap</text>
-      <text x="14" y="46" fill="#cbd8f0" font-size="11.5" font-family="Consolas, Menlo, monospace">launch_local.py</text>
-      <text x="14" y="65" fill="#cbd8f0" font-size="11.5">Verifies manifest EXE</text>
-      <text x="14" y="83" fill="#cbd8f0" font-size="11.5">Checks Python &amp; WebView2</text>
-      <text x="14" y="101" fill="#8ea3c4" font-size="11">Spawns private stdio bridge</text>
+      <rect width="192" height="118" rx="9" fill="#152440" stroke="#2b4166"/>
+      <text x="14" y="24" fill="#e9efff" font-size="13" font-weight="700">Portable Bootstrap</text>
+      <text x="14" y="46" fill="#cbd8f0" font-size="11" font-family="Consolas, Menlo, monospace">launch_local.py</text>
+      <text x="14" y="66" fill="#cbd8f0" font-size="11">Verifies manifest EXE</text>
+      <text x="14" y="84" fill="#cbd8f0" font-size="11">Checks Python &amp; WebView2</text>
+      <text x="14" y="102" fill="#8ea3c4" font-size="10.5">Spawns private stdio bridge</text>
     </g>
-    <path d="M121 154 V166" stroke="#60a5fa" stroke-width="1.6" marker-end="url(#arrow)"/>
+    <path d="M126 154 V166" stroke="#60a5fa" stroke-width="1.6" marker-end="url(#arrow)"/>
 
-    <!-- Column 2: React Surfaces -->
-    <g transform="translate(236 82)">
-      <rect width="182" height="60" rx="9" fill="#152440" stroke="#2b4166"/>
+    <!-- Column 2: React Surfaces (width 192) -->
+    <g transform="translate(246 82)">
+      <rect width="192" height="60" rx="9" fill="#152440" stroke="#2b4166"/>
       <rect x="0" y="12" width="3" height="36" rx="1.5" fill="#38bdf8"/>
-      <text x="14" y="26" fill="#e9efff" font-size="13.5" font-weight="700">Main Shell</text>
-      <text x="14" y="45" fill="#cbd8f0" font-size="11.5" font-family="Consolas, Menlo, monospace">apps/desktop/src/</text>
+      <text x="14" y="26" fill="#e9efff" font-size="13" font-weight="700">Main Shell</text>
+      <text x="14" y="45" fill="#cbd8f0" font-size="11" font-family="Consolas, Menlo, monospace">apps/desktop/src/</text>
     </g>
-    <g transform="translate(236 150)">
-      <rect width="182" height="60" rx="9" fill="#152440" stroke="#2b4166"/>
+    <g transform="translate(246 150)">
+      <rect width="192" height="60" rx="9" fill="#152440" stroke="#2b4166"/>
       <rect x="0" y="12" width="3" height="36" rx="1.5" fill="#7fe4ca"/>
-      <text x="14" y="26" fill="#e9efff" font-size="13.5" font-weight="700">Files &amp; Tools</text>
-      <text x="14" y="45" fill="#cbd8f0" font-size="11.5" font-family="Consolas, Menlo, monospace">workbench/src/</text>
+      <text x="14" y="26" fill="#e9efff" font-size="13" font-weight="700">Files &amp; Tools</text>
+      <text x="14" y="45" fill="#cbd8f0" font-size="11" font-family="Consolas, Menlo, monospace">workbench/src/</text>
     </g>
-    <g transform="translate(236 218)">
-      <rect width="182" height="64" rx="9" fill="#152440" stroke="#2b4166"/>
-      <rect x="0" y="12" width="3" height="40" rx="1.5" fill="#a78bfa"/>
-      <text x="14" y="26" fill="#e9efff" font-size="13.5" font-weight="700">Shared Settings</text>
-      <text x="14" y="44" fill="#cbd8f0" font-size="11.5">Persistent iframe, themes,</text>
-      <text x="14" y="58" fill="#8ea3c4" font-size="11">shortcuts &amp; EN/RU locales</text>
+    <g transform="translate(246 218)">
+      <rect width="192" height="68" rx="9" fill="#152440" stroke="#2b4166"/>
+      <rect x="0" y="12" width="3" height="44" rx="1.5" fill="#a78bfa"/>
+      <text x="14" y="26" fill="#e9efff" font-size="13" font-weight="700">Shared Settings</text>
+      <text x="14" y="45" fill="#cbd8f0" font-size="11">Persistent iframe, themes,</text>
+      <text x="14" y="60" fill="#8ea3c4" font-size="10.5">shortcuts &amp; EN/RU locales</text>
     </g>
-    <path d="M212 224 C224 224 224 112 234 112" fill="none" stroke="#60a5fa" stroke-width="1.6" marker-end="url(#arrow)"/>
+    <path d="M222 226 C234 226 234 112 244 112" fill="none" stroke="#60a5fa" stroke-width="1.6" marker-end="url(#arrow)"/>
 
-    <!-- Column 3: Native Rust Host -->
-    <g transform="translate(442 82)">
-      <rect width="182" height="200" rx="9" fill="#172a4c" stroke="#4f75b8" stroke-width="1.4"/>
-      <text x="14" y="28" fill="#abc3ff" font-size="13.5" font-weight="700">Tauri + workbench-core</text>
-      <text x="14" y="52" fill="#cbd8f0" font-size="11.5">Windows &amp; WSL FS / PTY</text>
-      <text x="14" y="70" fill="#cbd8f0" font-size="11.5">and workspace boundaries</text>
-      <text x="14" y="96" fill="#cbd8f0" font-size="11.5">Job Object process trees</text>
-      <text x="14" y="114" fill="#cbd8f0" font-size="11.5">&amp; utility execution</text>
-      <text x="14" y="140" fill="#cbd8f0" font-size="11.5">Native rmcp MCP client</text>
-      <text x="14" y="158" fill="#cbd8f0" font-size="11.5">&amp; pinned model downloads</text>
-      <text x="14" y="184" fill="#8ea3c4" font-size="11">OS keyring · private stdio</text>
+    <!-- Column 3: Native Rust Host (width 212) -->
+    <g transform="translate(462 82)">
+      <rect width="212" height="204" rx="9" fill="#172a4c" stroke="#4f75b8" stroke-width="1.4"/>
+      <text x="16" y="28" fill="#abc3ff" font-size="13" font-weight="700">Tauri + workbench-core</text>
+      <text x="16" y="54" fill="#cbd8f0" font-size="11">Windows &amp; WSL FS / PTY</text>
+      <text x="16" y="71" fill="#cbd8f0" font-size="11">and workspace boundaries</text>
+      <text x="16" y="98" fill="#cbd8f0" font-size="11">Job Object process trees</text>
+      <text x="16" y="115" fill="#cbd8f0" font-size="11">&amp; utility execution</text>
+      <text x="16" y="142" fill="#cbd8f0" font-size="11">Native rmcp MCP client</text>
+      <text x="16" y="159" fill="#cbd8f0" font-size="11">&amp; pinned model downloads</text>
+      <text x="16" y="186" fill="#8ea3c4" font-size="10.5">OS keyring · private stdio</text>
     </g>
-    <path d="M418 112 H440" stroke="#60a5fa" stroke-width="1.6" marker-end="url(#arrow)"/>
-    <path d="M418 180 H440" stroke="#60a5fa" stroke-width="1.6" marker-end="url(#arrow)"/>
-    <path d="M418 250 H440" stroke="#60a5fa" stroke-width="1.6" marker-end="url(#arrow)"/>
+    <path d="M438 112 H460" stroke="#60a5fa" stroke-width="1.6" marker-end="url(#arrow)"/>
+    <path d="M438 180 H460" stroke="#60a5fa" stroke-width="1.6" marker-end="url(#arrow)"/>
+    <path d="M438 252 H460" stroke="#60a5fa" stroke-width="1.6" marker-end="url(#arrow)"/>
 
-    <!-- Column 4: Python & Runtimes -->
-    <g transform="translate(648 82)">
-      <rect width="202" height="44" rx="9" fill="#152440" stroke="#2b4166"/>
-      <circle cx="16" cy="22" r="4" fill="#38bdf8"/>
+    <!-- Column 4: Python & Runtimes (width 232) -->
+    <g transform="translate(698 82)">
+      <rect width="232" height="45" rx="9" fill="#152440" stroke="#2b4166"/>
+      <circle cx="16" cy="22.5" r="4" fill="#38bdf8"/>
       <text x="28" y="20" fill="#e9efff" font-size="12.5" font-weight="700">Python Backend</text>
-      <text x="28" y="35" fill="#8ea3c4" font-size="11">desktop_host &amp; services.py</text>
+      <text x="28" y="36" fill="#8ea3c4" font-size="10.5">desktop_host &amp; services.py</text>
     </g>
-    <g transform="translate(648 134)">
-      <rect width="202" height="44" rx="9" fill="#152440" stroke="#2b4166"/>
-      <circle cx="16" cy="22" r="4" fill="#7fe4ca"/>
+    <g transform="translate(698 135)">
+      <rect width="232" height="45" rx="9" fill="#152440" stroke="#2b4166"/>
+      <circle cx="16" cy="22.5" r="4" fill="#7fe4ca"/>
       <text x="28" y="20" fill="#e9efff" font-size="12.5" font-weight="700">Model Backends</text>
-      <text x="28" y="35" fill="#8ea3c4" font-size="11">llama.cpp, LM Studio, Ollama, Cloud</text>
+      <text x="28" y="36" fill="#8ea3c4" font-size="10.5">llama.cpp · LM Studio · Ollama · Cloud</text>
     </g>
-    <g transform="translate(648 186)">
-      <rect width="202" height="44" rx="9" fill="#152440" stroke="#2b4166"/>
-      <circle cx="16" cy="22" r="4" fill="#a78bfa"/>
+    <g transform="translate(698 188)">
+      <rect width="232" height="45" rx="9" fill="#152440" stroke="#2b4166"/>
+      <circle cx="16" cy="22.5" r="4" fill="#a78bfa"/>
       <text x="28" y="20" fill="#e9efff" font-size="12.5" font-weight="700">Speech &amp; Audio</text>
-      <text x="28" y="35" fill="#8ea3c4" font-size="11">audio.cpp, Piper, Whisper, Vosk</text>
+      <text x="28" y="36" fill="#8ea3c4" font-size="10.5">audio.cpp · Piper · Whisper · Vosk</text>
     </g>
-    <g transform="translate(648 238)">
-      <rect width="202" height="44" rx="9" fill="#152440" stroke="#2b4166" stroke-dasharray="4 3"/>
-      <circle cx="16" cy="22" r="4" fill="#fbbf24"/>
+    <g transform="translate(698 241)">
+      <rect width="232" height="45" rx="9" fill="#152440" stroke="#2b4166" stroke-dasharray="4 3"/>
+      <circle cx="16" cy="22.5" r="4" fill="#fbbf24"/>
       <text x="28" y="20" fill="#e9efff" font-size="12.5" font-weight="700">Documents &amp; Browser</text>
-      <text x="28" y="35" fill="#8ea3c4" font-size="11">SQLite RAG · Chrome/CDP · Telegram</text>
+      <text x="28" y="36" fill="#8ea3c4" font-size="10.5">SQLite RAG · Chrome/CDP · Telegram</text>
     </g>
-    <path d="M624 104 H646" stroke="#60a5fa" stroke-width="1.6" marker-end="url(#arrow)"/>
-    <path d="M624 156 H646" stroke="#60a5fa" stroke-width="1.6" marker-end="url(#arrow)"/>
-    <path d="M624 208 H646" stroke="#60a5fa" stroke-width="1.6" marker-end="url(#arrow)"/>
-    <path d="M624 260 H646" stroke="#60a5fa" stroke-width="1.6" stroke-dasharray="4 3" marker-end="url(#arrow)"/>
+    <path d="M674 104 H696" stroke="#60a5fa" stroke-width="1.6" marker-end="url(#arrow)"/>
+    <path d="M674 157 H696" stroke="#60a5fa" stroke-width="1.6" marker-end="url(#arrow)"/>
+    <path d="M674 210 H696" stroke="#60a5fa" stroke-width="1.6" marker-end="url(#arrow)"/>
+    <path d="M674 263 H696" stroke="#60a5fa" stroke-width="1.6" stroke-dasharray="4 3" marker-end="url(#arrow)"/>
 
     <!-- Storage bar -->
-    <g transform="translate(30 298)">
-      <rect width="820" height="36" rx="9" fill="#13213c" stroke="#2b4166"/>
-      <text x="14" y="23" fill="#abc3ff" font-size="12" font-weight="700">Local state</text>
-      <text x="98" y="23" fill="#cbd8f0" font-size="11.5"><tspan font-family="Consolas, Menlo, monospace">data/</tspan> settings &amp; <tspan font-family="Consolas, Menlo, monospace">documents.sqlite</tspan>  ·  OS keyring secrets  ·  <tspan font-family="Consolas, Menlo, monospace">models/</tspan> weights  ·  <tspan font-family="Consolas, Menlo, monospace">.cache/</tspan> QA &amp; downloads</text>
+    <g transform="translate(30 304)">
+      <rect width="900" height="36" rx="9" fill="#13213c" stroke="#2b4166"/>
+      <text x="16" y="23" fill="#abc3ff" font-size="12" font-weight="700">Local state</text>
+      <text x="104" y="23" fill="#cbd8f0" font-size="11.5"><tspan font-family="Consolas, Menlo, monospace">data/</tspan> settings &amp; <tspan font-family="Consolas, Menlo, monospace">documents.sqlite</tspan>  ·  OS keyring secrets  ·  <tspan font-family="Consolas, Menlo, monospace">models/</tspan> weights  ·  <tspan font-family="Consolas, Menlo, monospace">.cache/</tspan> QA &amp; downloads</text>
     </g>
   </g>
 </svg>

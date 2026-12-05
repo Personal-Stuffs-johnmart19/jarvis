@@ -1,4 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 880 235" width="880" height="235" role="img" aria-label="Jarvis safety boundaries: Explicit Approvals, Workspace Boundaries, Context and Recovery, Owned Process Trees">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 920 240" width="920" height="240" role="img" aria-label="Jarvis safety boundaries: Explicit Approvals, Path Boundaries, Safe Compaction, Process Cleanup">
   <title>Jarvis approvals, boundaries and lifecycle</title>
   <defs>
     <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
@@ -16,57 +16,57 @@
     </pattern>
   </defs>
 
-  <rect width="880" height="235" rx="12" fill="url(#bg)"/>
-  <rect width="880" height="235" rx="12" fill="url(#grid)"/>
-  <rect x="0.75" y="0.75" width="878.5" height="233.5" rx="11.25" fill="none" stroke="#293d60" stroke-width="1.5"/>
-  <rect x="1" y="1" width="878" height="3.5" rx="1.75" fill="url(#accentBar)"/>
+  <rect width="920" height="240" rx="12" fill="url(#bg)"/>
+  <rect width="920" height="240" rx="12" fill="url(#grid)"/>
+  <rect x="0.75" y="0.75" width="918.5" height="238.5" rx="11.25" fill="none" stroke="#293d60" stroke-width="1.5"/>
+  <rect x="1" y="1" width="918" height="3.5" rx="1.75" fill="url(#accentBar)"/>
 
   <g font-family="Segoe UI, -apple-system, BlinkMacSystemFont, Inter, Arial, sans-serif">
     <text x="30" y="40" fill="#e9efff" font-size="18" font-weight="800">Approvals, boundaries and lifecycle</text>
-    <text x="850" y="40" fill="#8ea3c4" font-size="12" text-anchor="end">Same policy across Chat, Files &amp; Tools, MCP and utilities</text>
+    <text x="890" y="40" fill="#8ea3c4" font-size="12" text-anchor="end">Same policy across Chat, Files &amp; Tools, MCP and utilities</text>
 
     <g transform="translate(30 58)">
-      <rect width="194" height="154" rx="9" fill="#152440" stroke="#2b4166"/>
-      <circle cx="18" cy="22" r="4" fill="#fbbf24"/>
-      <text x="29" y="26" fill="#e9efff" font-size="12.5" font-weight="700">Explicit Approvals</text>
-      <text x="14" y="50" fill="#cbd8f0" font-size="11">File edits, shell commands,</text>
-      <text x="14" y="66" fill="#cbd8f0" font-size="11">utilities, RAG imports and</text>
-      <text x="14" y="82" fill="#cbd8f0" font-size="11">MCP calls pause for user</text>
-      <text x="14" y="98" fill="#cbd8f0" font-size="11">confirmation.</text>
-      <text x="14" y="136" fill="#8ea3c4" font-size="10.5">Models never self-approve</text>
+      <rect width="204" height="158" rx="9" fill="#152440" stroke="#2b4166"/>
+      <circle cx="18" cy="23" r="4" fill="#fbbf24"/>
+      <text x="30" y="27" fill="#e9efff" font-size="12.5" font-weight="700">Explicit Approvals</text>
+      <text x="16" y="52" fill="#cbd8f0" font-size="11">File edits, shell commands,</text>
+      <text x="16" y="68" fill="#cbd8f0" font-size="11">utilities, RAG imports and</text>
+      <text x="16" y="84" fill="#cbd8f0" font-size="11">MCP calls pause for user</text>
+      <text x="16" y="100" fill="#cbd8f0" font-size="11">confirmation.</text>
+      <text x="16" y="138" fill="#8ea3c4" font-size="10.5">Models never self-approve</text>
     </g>
 
-    <g transform="translate(238 58)">
-      <rect width="194" height="154" rx="9" fill="#152440" stroke="#2b4166"/>
-      <circle cx="18" cy="22" r="4" fill="#38bdf8"/>
-      <text x="29" y="26" fill="#e9efff" font-size="12.5" font-weight="700">Path Boundaries</text>
-      <text x="14" y="50" fill="#cbd8f0" font-size="11">Canonical workspace checks,</text>
-      <text x="14" y="66" fill="#cbd8f0" font-size="11">read-before-edit invariant,</text>
-      <text x="14" y="82" fill="#cbd8f0" font-size="11">protected secret/credential</text>
-      <text x="14" y="98" fill="#cbd8f0" font-size="11">path rules &amp; OS keyring.</text>
-      <text x="14" y="136" fill="#8ea3c4" font-size="10.5">Symlink &amp; escape hardened</text>
+    <g transform="translate(248 58)">
+      <rect width="204" height="158" rx="9" fill="#152440" stroke="#2b4166"/>
+      <circle cx="18" cy="23" r="4" fill="#38bdf8"/>
+      <text x="30" y="27" fill="#e9efff" font-size="12.5" font-weight="700">Path Boundaries</text>
+      <text x="16" y="52" fill="#cbd8f0" font-size="11">Canonical workspace checks,</text>
+      <text x="16" y="68" fill="#cbd8f0" font-size="11">read-before-edit invariant,</text>
+      <text x="16" y="84" fill="#cbd8f0" font-size="11">protected secret path rules</text>
+      <text x="16" y="100" fill="#cbd8f0" font-size="11">&amp; OS keyring storage.</text>
+      <text x="16" y="138" fill="#8ea3c4" font-size="10.5">Symlink &amp; escape hardened</text>
     </g>
 
-    <g transform="translate(446 58)">
-      <rect width="194" height="154" rx="9" fill="#152440" stroke="#2b4166"/>
-      <circle cx="18" cy="22" r="4" fill="#a78bfa"/>
-      <text x="29" y="26" fill="#e9efff" font-size="12.5" font-weight="700">Safe Compaction</text>
-      <text x="14" y="50" fill="#cbd8f0" font-size="11">Older large tool outputs</text>
-      <text x="14" y="66" fill="#cbd8f0" font-size="11">compact in outgoing context</text>
-      <text x="14" y="82" fill="#cbd8f0" font-size="11">and recover via</text>
-      <text x="14" y="98" fill="#cbd8f0" font-size="11" font-family="Consolas, Menlo, monospace">tool_result_read</text>
-      <text x="14" y="136" fill="#8ea3c4" font-size="10.5">No side-effect replay</text>
+    <g transform="translate(466 58)">
+      <rect width="204" height="158" rx="9" fill="#152440" stroke="#2b4166"/>
+      <circle cx="18" cy="23" r="4" fill="#a78bfa"/>
+      <text x="30" y="27" fill="#e9efff" font-size="12.5" font-weight="700">Safe Compaction</text>
+      <text x="16" y="52" fill="#cbd8f0" font-size="11">Older large tool outputs</text>
+      <text x="16" y="68" fill="#cbd8f0" font-size="11">compact in outgoing context</text>
+      <text x="16" y="84" fill="#cbd8f0" font-size="11">and recover via</text>
+      <text x="16" y="100" fill="#cbd8f0" font-size="11" font-family="Consolas, Menlo, monospace">tool_result_read</text>
+      <text x="16" y="138" fill="#8ea3c4" font-size="10.5">No side-effect replay</text>
     </g>
 
-    <g transform="translate(654 58)">
-      <rect width="196" height="154" rx="9" fill="#152440" stroke="#2b4166"/>
-      <circle cx="18" cy="22" r="4" fill="#7fe4ca"/>
-      <text x="29" y="26" fill="#e9efff" font-size="12.5" font-weight="700">Process Cleanup</text>
-      <text x="14" y="50" fill="#cbd8f0" font-size="11">Windows Job Objects and</text>
-      <text x="14" y="66" fill="#cbd8f0" font-size="11">Unix process groups clean</text>
-      <text x="14" y="82" fill="#cbd8f0" font-size="11">up spawned descendants on</text>
-      <text x="14" y="98" fill="#cbd8f0" font-size="11">Stop, timeout or app exit.</text>
-      <text x="14" y="136" fill="#8ea3c4" font-size="10.5">Never kills unrelated PIDs</text>
+    <g transform="translate(684 58)">
+      <rect width="206" height="158" rx="9" fill="#152440" stroke="#2b4166"/>
+      <circle cx="18" cy="23" r="4" fill="#7fe4ca"/>
+      <text x="30" y="27" fill="#e9efff" font-size="12.5" font-weight="700">Process Cleanup</text>
+      <text x="16" y="52" fill="#cbd8f0" font-size="11">Windows Job Objects and</text>
+      <text x="16" y="68" fill="#cbd8f0" font-size="11">Unix process groups clean</text>
+      <text x="16" y="84" fill="#cbd8f0" font-size="11">up spawned descendants on</text>
+      <text x="16" y="100" fill="#cbd8f0" font-size="11">Stop, timeout or app exit.</text>
+      <text x="16" y="138" fill="#8ea3c4" font-size="10.5">Never kills unrelated PIDs</text>
     </g>
   </g>
 </svg>
