@@ -31,7 +31,7 @@ class AutoStartupTests(unittest.TestCase):
             self.assertEqual(args[-2:], ["--model", "gemini-3.5-flash-lite"])
             self.assertEqual(args[0], sys.executable)
             self.assertEqual(start.call_args.kwargs["creationflags"], subprocess.CREATE_NO_WINDOW)
-            self.assertTrue(Path(args[3]).is_absolute())
+            self.assertEqual(args[3:5], ["-m", "local_mode.launch"])
 
     def test_ready_environment_continues_to_application(self):
         with tempfile.TemporaryDirectory() as folder, patch.object(launch_local, "ROOT", Path(folder)), patch("local_mode.instance.is_running", return_value=False), patch("local_mode.setup_state.check_environment", return_value=False), patch("local_mode.cli.main", return_value=0) as run, patch.object(launch_local.subprocess, "Popen") as start, patch.object(sys, "argv", ["local_mode.launch.py", "--model", "gemini-3.5-flash-lite"]):

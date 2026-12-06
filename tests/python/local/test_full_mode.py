@@ -279,7 +279,7 @@ class AccurateVoiceTests(unittest.TestCase):
     def test_autostart_routes_to_unified_launcher_without_phone_transport(self):
         from actions.autostart import _launch_command, autostart_action
         command = _launch_command()
-        self.assertIn("local_mode.launch.py", command)
+        self.assertIn("-m local_mode.launch", command)
         self.assertNotIn("--remote", command)
         with patch("actions.autostart._set_run") as register:
             result = autostart_action({"action": "enable", "remote": True})
