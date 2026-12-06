@@ -27,11 +27,12 @@ function fixture(t) {
     rmSync(target, {recursive:true,force:true,maxRetries:2,retryDelay:20});
   });
   git('init','--quiet',`--template=${template}`);
-  for (const name of ['README.md','CONTRIBUTING.md','SECURITY.md']) writeFileSync(join(directory,name),'Synthetic public fixture\n');
+  mkdirSync(join(directory, '.github'), { recursive: true });
+  for (const name of ['README.md','.github/CONTRIBUTING.md','.github/SECURITY.md']) writeFileSync(join(directory,name),'Synthetic public fixture\n');
   const privateFile = join(directory,'config/synthetic-key.dpapi');
   mkdirSync(dirname(privateFile));
   writeFileSync(privateFile,'SYNTHETIC NONSECRET BYTES');
-  git('add','README.md','CONTRIBUTING.md','SECURITY.md','config/synthetic-key.dpapi');
+  git('add','README.md','.github/CONTRIBUTING.md','.github/SECURITY.md','config/synthetic-key.dpapi');
   git('commit','--quiet','-m','Synthetic historical private pathname');
   unlinkSync(privateFile);
   git('add','-u');

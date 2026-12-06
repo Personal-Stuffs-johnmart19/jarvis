@@ -15,7 +15,6 @@
 
 ## Automated development tools
 - Use the configured external apps instead of repeating broad manual analysis: Codacy Analysis CLI (`pnpm --dir tools/dev run quality`) scans staged source files with the managed Opengrep engine (stage intended files first; a zero-file run is not verification of unstaged changes); GitHub Source quality runs offline unit/TypeScript checks and incremental security scans.
-- CodeRabbit 0.9.0 is installed and authenticated. Use one scoped background review for a substantial change, consume its structured findings, and fix actionable defects. Never pass `--use-credits`, start paid upgrades, or wait idly for the review. Do not repeatedly review unchanged code.
 - Optional detailed linting: `pnpm --dir tools/dev run lint`. The generated policy focuses correctness/security/performance; the obsolete React-in-JSX-scope rule is excluded because this project uses the automatic JSX runtime. Do not suppress actual findings just to make checks green.
 - Keep full native rebuild/bundled UI runs for accepted release checkpoints or changes needing native verification; use the existing served UI loop for frontend iteration. Do not rerun unrelated checks on documentation/tooling-only edits.
 
@@ -23,10 +22,10 @@
 
 ## Release batch fast path
 - Follow docs/DEVELOPMENT.md: bounded local changes, one integration owner and coherent PR/release batch, one final portable build after focused source checks.
-- Prefer GitHub CI and CodeRabbit PR reviews for repeated rechecks. Inspect outside-diff comments and reviewed commit coverage. Use the local reviewer only when remote review is unavailable or a specific unresolved concern justifies it.
+- Prefer GitHub CI for repeated rechecks on PRs and pushes.
 
 
 
 ## Public source and commits
-- Keep the source/test/tooling boundaries in CONTRIBUTING.md. Never track credential stores, private task records or model weights.
+- Keep the source/test/tooling boundaries in `.github/CONTRIBUTING.md`. Never track credential stores, private task records or model weights.
 - Every Codex-assisted implementation commit includes the exact trailer: Co-authored-by: codex <noreply@openai.com>. Preserve upstream copyright and notices.

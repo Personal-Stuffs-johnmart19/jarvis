@@ -21,7 +21,7 @@ Documentation has one English source. Translations belong in application locale 
 | Checks, reviews and releases | [Development](DEVELOPMENT.md) |
 | Remaining work | [Active backlog](ECOSYSTEM_ROADMAP.md) |
 | Published binary and source coverage | [Verification](VERIFICATION_CURRENT.md) |
-| Source provenance and integrations | [Project overview](../README.md#source-and-integrations), [attribution](../NOTICE.md) |
+| Source provenance and integrations | [Project overview](../README.md#source-and-integrations), [attribution](NOTICE.md) |
 | Component licenses and model terms | [Third-party notices](THIRD_PARTY.md) |
 
 A configured provider or downloadable layout does not prove every model supports every modality. Use the explicit limits in each guide and keep unverified work in the backlog.

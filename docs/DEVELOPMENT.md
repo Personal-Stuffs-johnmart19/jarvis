@@ -29,7 +29,7 @@ Tests use synthetic providers by default. Deliberate real-model smokes are small
 
 ## Automated review
 
-GitHub source-quality and Python workflows run their configured offline checks. CodeRabbit PR reviews supplement these checks; a success status or coverage summary is not approval. Read actionable inline and outside-diff findings against the reviewed SHA, then fix them without repeated unchanged review loops.
+GitHub source-quality and Python workflows run their configured offline checks; a success status or coverage summary is not approval.
 
 `pnpm --dir tools/dev run quality` scans staged source with the managed security engine. Stage intended files and inspect nonzero file/tool counts. `lint` exposes detailed findings; `review` uses the configured local reviewer. Do not opt into paid credits/upgrades. Read package scripts for exact tool versions instead of relying on a historical installation report.
 
@@ -88,7 +88,7 @@ App-owned menu labels, dialogs, image alternatives and companion display labels 
 
 ## History provenance
 
-Public history contains a complete source baseline and verified distribution commits. Upstream copyright, licenses and source identity remain in NOTICE.md; no intermediate debugging or private recovery branches are published. Rewriting requires an external verified backup and explicit force-with-lease OIDs. Preserve validation identities when moving files or reconstructing commits; a new hash does not imply another build or repeated test.
+Public history contains a complete source baseline and verified distribution commits. Upstream copyright, licenses and source identity remain in `docs/NOTICE.md`; no intermediate debugging or private recovery branches are published. Rewriting requires an external verified backup and explicit force-with-lease OIDs. Preserve validation identities when moving files or reconstructing commits; a new hash does not imply another build or repeated test.
 
 ## Shared interaction motion and zoom checks
 

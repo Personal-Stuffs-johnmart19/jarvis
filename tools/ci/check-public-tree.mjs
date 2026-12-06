@@ -21,7 +21,7 @@ const historicalPaths = new Set(execFileSync("git", ["log", "--format=", "--name
   { encoding: "utf8", timeout: 60000, maxBuffer: 64 * 1024 * 1024 }).split("\0").filter(Boolean));
 const historicalRejected = [...historicalPaths].filter(privatePath);
 if (historicalRejected.length) throw new Error(`Private/generated paths remain in reachable HEAD history:\n${historicalRejected.join("\n")}`);
-if (!paths.includes("README.md") || !paths.includes("CONTRIBUTING.md") || !paths.includes("SECURITY.md"))
+if (!paths.includes("README.md") || !paths.includes(".github/CONTRIBUTING.md") || !paths.includes(".github/SECURITY.md"))
   throw new Error("Public repository entrypoints are missing");
 if (paths.includes("desktop-bin/manifest.json")) {
   const manifest = JSON.parse(readFileSync("desktop-bin/manifest.json", "utf8").replace(/^\uFEFF/, ""));

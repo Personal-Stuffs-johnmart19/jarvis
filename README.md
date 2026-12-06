@@ -87,13 +87,13 @@ English is the documentation and source interface language. Russian and future i
 
 ## Development and distribution
 
-See [CONTRIBUTING.md](CONTRIBUTING.md) for the repository map, checks and commit conventions, and [SECURITY.md](SECURITY.md) before sharing diagnostics or publishing a fork. Optional model weights are installed separately; their identities and provenance limits live in [models/manifest.json](models/manifest.json) and [the model guide](models/README.md).
+See [CONTRIBUTING.md](.github/CONTRIBUTING.md) for the repository map, checks and commit conventions, and [SECURITY.md](.github/SECURITY.md) before sharing diagnostics or publishing a fork. Optional model weights are installed separately; their identities and provenance limits live in [models/manifest.json](models/manifest.json) and [the model guide](models/README.md).
 
 ## Source and integrations
 
 Jarvis builds on [Kaizumi](https://github.com/MusayevDoniyor/kaizumi) by Musayev Doniyor (Kaizo), with the recorded base import at [`c7f8925`](https://github.com/MusayevDoniyor/kaizumi/tree/c7f89259868999c92d04b100a82839de1df1846a). The base MIT copyright and license remain in [LICENSE](LICENSE).
 
-The embedded workspace, native workspace services and terminal control CLI adapt [Terax AI](https://github.com/crynta/terax-ai) at [`f7bee29`](https://github.com/crynta/terax-ai/tree/f7bee29d8690aa0afe37ed8b4c94daeb5b0211ad), under Apache-2.0. Jarvis supplies its desktop entrypoints, shared Python services, settings, approvals and localization. [Source metadata](apps/desktop/workbench/SOURCE.json), [CLI manifest](integrations/companions.json) and [adaptation notices](third_party/terax/NOTICE.md) record that boundary.
+The embedded workspace, native workspace services and terminal control CLI adapt [Terax AI](https://github.com/crynta/terax-ai) at [`8294501`](https://github.com/crynta/terax-ai/tree/8294501d08f5e875bd28567ec813f5b86e8f7370), under Apache-2.0. Jarvis supplies its desktop entrypoints, shared Python services, settings, approvals and localization. [Source metadata](apps/desktop/workbench/SOURCE.json), [CLI manifest](tools/integrations/companions.json) and [adaptation notices](docs/third_party/terax/NOTICE.md) record that boundary.
 
 | Integration | Current scope |
 | --- | --- |
@@ -103,4 +103,4 @@ The embedded workspace, native workspace services and terminal control CLI adapt
 | Local inference and speech | Separately installed runtimes and models, including llama.cpp and audio.cpp; see [Models](docs/MODELS.md) and [Speech](docs/SPEECH.md) |
 | Optional remote input | Configured Telegram service |
 
-Dependency locks record library versions. [NOTICE.md](NOTICE.md) and [third-party notices](docs/THIRD_PARTY.md) preserve component attribution; runtime, model and hosted-service terms apply separately. The maintained project is [Personal-Stuffs-johnmart19/jarvis](https://github.com/Personal-Stuffs-johnmart19/jarvis).
+Dependency locks record library versions. [NOTICE.md](docs/NOTICE.md) and [third-party notices](docs/THIRD_PARTY.md) preserve component attribution; runtime, model and hosted-service terms apply separately. The maintained project is [Personal-Stuffs-johnmart19/jarvis](https://github.com/Personal-Stuffs-johnmart19/jarvis).

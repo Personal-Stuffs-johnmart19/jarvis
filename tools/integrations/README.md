@@ -2,7 +2,7 @@
 
 The Jarvis workspace is embedded. The only separately packaged component is its matching terminal control CLI; there is no separate development-window launcher or model/settings system.
 
-`apps/desktop/workbench/SOURCE.json` pins the embedded frontend, native modules and terminal CLI. Preserve the Apache license and upstream attribution in [the adaptation notice](../third_party/terax/NOTICE.md).
+`apps/desktop/workbench/SOURCE.json` pins the embedded frontend, native modules and terminal CLI. Preserve the Apache license and upstream attribution in [the adaptation notice](../../docs/third_party/terax/NOTICE.md).
 
 `build_companions.ps1` builds the embedded Rust CLI and packages it with its license; `-PackageOnly` reuses an existing build. `-CliOnly` remains a compatibility alias. Node, pnpm and a standalone GUI source clone are not required.
 

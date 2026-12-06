@@ -6,9 +6,9 @@ The recorded Kaizumi base is [`c7f89259868999c92d04b100a82839de1df1846a`](https:
 
 | Component | License/provenance |
 | --- | --- |
-| Kaizumi base | Musayev Doniyor (Kaizo), MIT; original copyright and source identity retained in [attribution](../NOTICE.md) |
-| Adapted Terax components | Apache-2.0; [notice and adaptation scope](../third_party/terax/NOTICE.md) |
-| Embedded terminal dependencies | MIT; preserved [Ghostty Web](../third_party/terax/terminal/ghostty-web.txt), [Ghostty](../third_party/terax/terminal/ghostty.txt), [restty](../third_party/terax/terminal/restty.txt) and [xterm.js](../third_party/terax/terminal/xterm-js.txt) notices |
+| Kaizumi base | Musayev Doniyor (Kaizo), MIT; original copyright and source identity retained in [attribution](NOTICE.md) |
+| Adapted Terax components | Apache-2.0; [notice and adaptation scope](third_party/terax/NOTICE.md) |
+| Embedded terminal dependencies | MIT; preserved [Ghostty Web](third_party/terax/terminal/ghostty-web.txt), [Ghostty](third_party/terax/terminal/ghostty.txt), [restty](third_party/terax/terminal/restty.txt) and [xterm.js](third_party/terax/terminal/xterm-js.txt) notices |
 | Tauri and official plugins | MIT/Apache-2.0 |
 | React, xterm.js, CodeMirror | MIT |
 | Lucide | ISC |

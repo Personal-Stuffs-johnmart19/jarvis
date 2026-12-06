@@ -18,7 +18,7 @@ Keep runtime entrypoints at the root for existing users. Backend packages delibe
 
 ## Upstream and component provenance
 
-Preserve the Kaizumi base attribution and recorded import revision in [NOTICE.md](NOTICE.md). The base [MIT license](LICENSE) does not replace component licenses. Adapted Terax frontend/native/CLI source is pinned by [SOURCE.json](apps/desktop/workbench/SOURCE.json); retain its Apache-2.0 license, source headers and [terminal notices](third_party/terax/NOTICE.md). Update source identity and the CLI manifest together when intentionally refreshing that upstream.
+Preserve the Kaizumi base attribution and recorded import revision in [docs/NOTICE.md](../docs/NOTICE.md). The base [MIT license](../LICENSE) does not replace component licenses. Adapted Terax frontend/native/CLI source is pinned by [SOURCE.json](../apps/desktop/workbench/SOURCE.json); retain its Apache-2.0 license, source headers and [terminal notices](../docs/third_party/terax/NOTICE.md). Update source identity and the CLI manifest together when intentionally refreshing that upstream.
 
 Provider adapters, browser automation, MCP and local runtimes are integrations with separate dependencies and policies; see [the integration map](README.md#source-and-integrations). Keep Python, pnpm and Cargo lock updates coherent with the actual consumers. Downloaded engines and model weights retain their own notices and terms; an application license is not a redistribution grant for those assets.
 

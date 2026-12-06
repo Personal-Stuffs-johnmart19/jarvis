@@ -42,4 +42,4 @@ The shell, workspace and settings use one persisted shortcut registry. The trust
 
 ## Repository boundaries
 
-The [contributor guide](../CONTRIBUTING.md) maps source, test, provisioning, dependency and release directories. Backend imports deliberately retain their checkout layout for portable startup. Python regressions live in tests/python, Node contracts in tests/agent, explicit desktop probes in tests/desktop, and measurements in benchmarks. Provisioning helpers are modules under tools/setup; setup.py is not used as an installer or packaging hook.
+The [contributor guide](../.github/CONTRIBUTING.md) maps source, test, provisioning, dependency and release directories. Backend imports deliberately retain their checkout layout for portable startup. Python regressions live in tests/python, Node contracts in tests/agent, explicit desktop probes in tests/desktop, and measurements in benchmarks. Provisioning helpers are modules under tools/setup; setup.py is not used as an installer or packaging hook.
