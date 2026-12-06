@@ -14,5 +14,6 @@ if __name__ == "__main__":
     result = report()
     print(json.dumps({"ok": result["ok"], "tools_count": result["tools_count"],
                       "missing_handlers": [t for t in result["tools"] if t["error"]],
-                      "vision_models": result["vision_models"]}, ensure_ascii=False, indent=2))
+                      "vision_models": result["vision_models"],
+                      "vision_models_ready": result["vision_models_ready"]}, ensure_ascii=False, indent=2))
     raise SystemExit(0 if result["ok"] else 1)

@@ -24,8 +24,9 @@ def report() -> dict[str, Any]:
         except Exception as exc:
             error = safe_error(exc)
         tools.append({"name": name, "handler_available": not error, "error": error})
-    required = ["holistic_landmarker.task", "face_detector.tflite", "face_detection_yunet_2023mar.onnx", "face_recognition_sface_2021dec.onnx", "yolo11n.pt"]
-    models = {name: (ROOT / "models" / name).is_file() for name in required}
-    return {"ok": all(t["handler_available"] for t in tools) and all(models.values()),
-            "tools_count": len(tools), "tools": tools, "vision_models": models,
+    optional_vision = ["holistic_landmarker.task", "face_detector.tflite", "face_detection_yunet_2023mar.onnx", "face_recognition_sface_2021dec.onnx", "yolo11n.pt"]
+    models = {name: (ROOT / "models" / name).is_file() for name in optional_vision}
+    return {"ok": all(t["handler_available"] for t in tools),
+            "tools_count": len(tools), "tools": tools,
+            "vision_models": models, "vision_models_ready": all(models.values()),
             "execution_tested": False}
