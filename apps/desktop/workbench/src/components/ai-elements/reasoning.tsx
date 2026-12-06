@@ -1,5 +1,4 @@
 import { useLocale } from "../../../../src/i18n";
-"use client";
 import { t as translateMessage } from "../../../../src/localization";
 
 import {

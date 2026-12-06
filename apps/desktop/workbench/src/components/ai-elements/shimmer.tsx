@@ -1,5 +1,3 @@
-"use client";
-
 import { cn } from "@/lib/utils";
 import type { CSSProperties, ElementType } from "react";
 import { createElement, memo, useMemo } from "react";

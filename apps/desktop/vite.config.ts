@@ -6,7 +6,26 @@ export default defineConfig({
   plugins: [tailwindcss()],
   resolve: {alias: {"@": path.resolve(import.meta.dirname,"workbench/src")}},
   define: {__TERAX_BENCH__: "false"},
-  build: { target: "es2022", rollupOptions:{input:{main:"index.html",workbench:"workbench.html",settings:"workbench-settings.html"}} },
+  build: {
+    target: "es2022",
+    chunkSizeWarningLimit: 700,
+    rolldownOptions: {
+      input: {
+        main: "index.html",
+        workbench: "workbench.html",
+        settings: "workbench-settings.html",
+      },
+      onwarn(warning, defaultHandler) {
+        if (
+          warning.code === "MODULE_LEVEL_DIRECTIVE" &&
+          (warning.message.includes('"use client"') || warning.message.includes('"use server"'))
+        ) {
+          return;
+        }
+        defaultHandler(warning);
+      },
+    },
+  },
   server: {
     host: "127.0.0.1",
     port: 1420,

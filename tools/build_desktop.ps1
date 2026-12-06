@@ -20,8 +20,34 @@ if (-not (Get-Command cargo -ErrorAction SilentlyContinue)) { throw 'Для сб
 $pnpmCommand = Get-Command pnpm -ErrorAction SilentlyContinue
 $nodeCommand = Get-Command node -ErrorAction Stop
 $bundledPnpm = Join-Path (Split-Path $nodeCommand.Source) '../node_modules/pnpm/bin/pnpm.cjs'
+$logDir = Join-Path $repoRoot '.cache'
 function Invoke-Pnpm {
-    param([string[]]$Arguments)
+    param(
+        [string[]]$Arguments,
+        [string]$LogName = '',
+        [string]$SuccessMessage = ''
+    )
+    if ($isInteractive -and $LogName) {
+        New-Item -ItemType Directory -Path $logDir -Force | Out-Null
+        $logPath = Join-Path $logDir $LogName
+        $sw = [System.Diagnostics.Stopwatch]::StartNew()
+        if ($pnpmCommand) { & $pnpmCommand.Source @Arguments *>&1 | Set-Content -LiteralPath $logPath -Encoding UTF8 }
+        elseif (Test-Path $bundledPnpm) { & $nodeCommand.Source $bundledPnpm @Arguments *>&1 | Set-Content -LiteralPath $logPath -Encoding UTF8 }
+        else { throw 'Установите pnpm 11 для сборки frontend.' }
+        $exitCode = $LASTEXITCODE
+        $sw.Stop()
+        if ($exitCode -ne 0) {
+            if (Test-Path -LiteralPath $logPath) {
+                Get-Content -LiteralPath $logPath | ForEach-Object { Write-Host $_ }
+            }
+            throw "Ошибка pnpm (подробности в $logPath)"
+        }
+        if ($SuccessMessage) {
+            $elapsed = $sw.Elapsed.TotalSeconds.ToString('F1', [System.Globalization.CultureInfo]::InvariantCulture)
+            Write-Host ("  OK: {0} ({1}s)" -f $SuccessMessage, $elapsed)
+        }
+        return
+    }
     if ($pnpmCommand) { & $pnpmCommand.Source @Arguments }
     elseif (Test-Path $bundledPnpm) { & $nodeCommand.Source $bundledPnpm @Arguments }
     else { throw 'Установите pnpm 11 для сборки frontend.' }
@@ -29,10 +55,10 @@ function Invoke-Pnpm {
 }
 Push-Location apps/desktop
 try {
-    if ($isInteractive) { Write-Host '[1/3] Installing desktop frontend dependencies...' }
-    Invoke-Pnpm -Arguments @('install','--frozen-lockfile','--ignore-scripts')
-    if ($isInteractive) { Write-Host '[2/3] Building desktop frontend (Vite)...' }
-    Invoke-Pnpm -Arguments @('run','build')
+    if ($isInteractive) { Write-Host '[1/3] Checking desktop frontend dependencies...' }
+    Invoke-Pnpm -Arguments @('install','--frozen-lockfile','--ignore-scripts') -LogName 'build-pnpm.log' -SuccessMessage 'Frontend dependencies ready'
+    if ($isInteractive) { Write-Host '[2/3] Building desktop frontend (TypeScript + Vite)...' }
+    Invoke-Pnpm -Arguments @('run','build') -LogName 'build-frontend.log' -SuccessMessage 'Frontend bundle built'
     if ($CheckOnly) {
         if ($isInteractive) { Write-Host '[3/3] Checking Rust desktop host (cargo check)...' }
         cargo check --manifest-path src-tauri/Cargo.toml --locked
@@ -42,6 +68,7 @@ try {
         cargo build --release --manifest-path src-tauri/Cargo.toml --locked
     }
     if ($LASTEXITCODE -ne 0) { throw 'Ошибка Rust' }
+    if ($CheckOnly -and $isInteractive) { Write-Host '  OK: Rust desktop host check passed' }
     if (-not $CheckOnly) {
         $destination = Join-Path $repoRoot 'desktop-bin'
         New-Item -ItemType Directory -Path $destination -Force | Out-Null

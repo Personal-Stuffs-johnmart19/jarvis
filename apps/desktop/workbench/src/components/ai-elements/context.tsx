@@ -1,4 +1,3 @@
-"use client";
 import { getLocale, t as translateMessage } from "../../../../src/localization";
 
 import { Button } from "@/components/ui/button";

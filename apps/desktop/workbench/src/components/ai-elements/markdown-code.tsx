@@ -1,5 +1,3 @@
-"use client";
-
 import { isValidElement, type ReactNode } from "react";
 
 import { ChatCodeBlock } from "./chat-code";
