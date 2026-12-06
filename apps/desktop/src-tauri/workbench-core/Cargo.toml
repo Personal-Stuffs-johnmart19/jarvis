@@ -72,7 +72,7 @@ sysinfo = { version = "=0.40.5", default-features = false, features = ["system"]
 
 [target.'cfg(unix)'.dependencies]
 libc = "0.2"
-nix = { version = "=0.31.3", features = ["signal", "user"] }
+nix = { version = "=0.32.0", features = ["signal", "user"] }
 
 # inotify (Linux) and ReadDirectoryChangesW (Windows). macOS drives FSEvents
 # directly (see fs/watch/macos.rs), which keeps notify out of that build.
