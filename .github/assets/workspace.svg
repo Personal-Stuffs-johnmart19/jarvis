@@ -1,84 +1,78 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 920 296" width="920" height="296" role="img" aria-label="Jarvis surfaces: Chat and Voice, Files and Editor, Terminals and Utilities, Models and Providers, Documents and RAG, Integrations and MCP">
-  <title>Jarvis surfaces and capabilities</title>
-  <defs>
-    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
-      <stop offset="0%" stop-color="#0b1324"/>
-      <stop offset="100%" stop-color="#101c34"/>
-    </linearGradient>
-    <linearGradient id="accentBar" x1="0" y1="0" x2="1" y2="0">
-      <stop offset="0%" stop-color="#38bdf8"/>
-      <stop offset="40%" stop-color="#60a5fa"/>
-      <stop offset="72%" stop-color="#818cf8"/>
-      <stop offset="100%" stop-color="#7fe4ca"/>
-    </linearGradient>
-    <pattern id="grid" width="24" height="24" patternUnits="userSpaceOnUse">
-      <path d="M 24 0 L 0 0 0 24" fill="none" stroke="#243654" stroke-width="0.7" opacity="0.45"/>
-    </pattern>
-  </defs>
-
-  <rect width="920" height="296" rx="12" fill="url(#bg)"/>
-  <rect width="920" height="296" rx="12" fill="url(#grid)"/>
-  <rect x="0.75" y="0.75" width="918.5" height="294.5" rx="11.25" fill="none" stroke="#293d60" stroke-width="1.5"/>
-  <rect x="1" y="1" width="918" height="3.5" rx="1.75" fill="url(#accentBar)"/>
-
-  <g font-family="Segoe UI, -apple-system, BlinkMacSystemFont, Inter, Arial, sans-serif">
-    <text x="30" y="40" fill="#e9efff" font-size="18" font-weight="800">One assistant across every surface</text>
-    <text x="890" y="40" fill="#8ea3c4" font-size="12" text-anchor="end">Shared model selection, tools, approvals and history</text>
-
-    <!-- Row 1 -->
-    <g transform="translate(30 58)">
-      <rect width="276" height="100" rx="9" fill="#152440" stroke="#2b4166"/>
-      <rect x="0" y="14" width="3" height="72" rx="1.5" fill="#38bdf8"/>
-      <text x="18" y="29" fill="#e9efff" font-size="13.5" font-weight="700">Chat &amp; Voice</text>
-      <text x="18" y="51" fill="#cbd8f0" font-size="11">Unified chat across Chat and</text>
-      <text x="18" y="67" fill="#cbd8f0" font-size="11">Files &amp; Tools; F4 mic, F7 pause,</text>
-      <text x="18" y="84" fill="#8ea3c4" font-size="10.5">F9 stop · sessions &amp; token meter</text>
-    </g>
-
-    <g transform="translate(322 58)">
-      <rect width="276" height="100" rx="9" fill="#152440" stroke="#2b4166"/>
-      <rect x="0" y="14" width="3" height="72" rx="1.5" fill="#7fe4ca"/>
-      <text x="18" y="29" fill="#e9efff" font-size="13.5" font-weight="700">Files &amp; Editor</text>
-      <text x="18" y="51" fill="#cbd8f0" font-size="11">Windows drives &amp; WSL roots,</text>
-      <text x="18" y="67" fill="#cbd8f0" font-size="11">CodeMirror with live unsaved</text>
-      <text x="18" y="84" fill="#8ea3c4" font-size="10.5">buffer context &amp; AI diff tabs</text>
-    </g>
-
-    <g transform="translate(614 58)">
-      <rect width="276" height="100" rx="9" fill="#152440" stroke="#2b4166"/>
-      <rect x="0" y="14" width="3" height="72" rx="1.5" fill="#fbbf24"/>
-      <text x="18" y="29" fill="#e9efff" font-size="13.5" font-weight="700">Terminals &amp; Utilities</text>
-      <text x="18" y="51" fill="#cbd8f0" font-size="11">Embedded Ghostty PTY, persistent</text>
-      <text x="18" y="67" fill="#cbd8f0" font-size="11">agent shell, Job Object cleanup,</text>
-      <text x="18" y="84" fill="#8ea3c4" font-size="10.5">archives &amp; controlled installs</text>
-    </g>
-
-    <!-- Row 2 -->
-    <g transform="translate(30 174)">
-      <rect width="276" height="100" rx="9" fill="#152440" stroke="#2b4166"/>
-      <rect x="0" y="14" width="3" height="72" rx="1.5" fill="#abc3ff"/>
-      <text x="18" y="29" fill="#e9efff" font-size="13.5" font-weight="700">Models &amp; Providers</text>
-      <text x="18" y="51" fill="#cbd8f0" font-size="11">Cloud AI SDK + Google broker,</text>
-      <text x="18" y="67" fill="#cbd8f0" font-size="11">LM Studio, Ollama, llama.cpp</text>
-      <text x="18" y="84" fill="#8ea3c4" font-size="10.5">&amp; OpenAI-compatible endpoints</text>
-    </g>
-
-    <g transform="translate(322 174)">
-      <rect width="276" height="100" rx="9" fill="#152440" stroke="#2b4166"/>
-      <rect x="0" y="14" width="3" height="72" rx="1.5" fill="#a78bfa"/>
-      <text x="18" y="29" fill="#e9efff" font-size="13.5" font-weight="700">Documents &amp; RAG</text>
-      <text x="18" y="51" fill="#cbd8f0" font-size="11">Local file attachments, SQLite</text>
-      <text x="18" y="67" fill="#cbd8f0" font-size="11">document library, explicit</text>
-      <text x="18" y="84" fill="#8ea3c4" font-size="10.5">embeddings &amp; source citations</text>
-    </g>
-
-    <g transform="translate(614 174)">
-      <rect width="276" height="100" rx="9" fill="#152440" stroke="#2b4166"/>
-      <rect x="0" y="14" width="3" height="72" rx="1.5" fill="#60a5fa"/>
-      <text x="18" y="29" fill="#e9efff" font-size="13.5" font-weight="700">Integrations &amp; MCP</text>
-      <text x="18" y="51" fill="#cbd8f0" font-size="11">Native rmcp stdio &amp; HTTP clients</text>
-      <text x="18" y="67" fill="#cbd8f0" font-size="11">with per-tool policies, Chrome</text>
-      <text x="18" y="84" fill="#8ea3c4" font-size="10.5">CDP browser &amp; optional Telegram</text>
-    </g>
+<!-- Generated by tools/render_visual_maps.py. Edit tools/visual_map_graphs.py. -->
+<svg xmlns="http://www.w3.org/2000/svg" width="880" height="414" viewBox="0 0 880 414" role="graphics-document document" aria-labelledby="graph-title graph-desc">
+  <title id="graph-title">Surfaces and capabilities</title>
+  <desc id="graph-desc">Jarvis desktop UI -&gt; Chat &amp; Voice. Jarvis desktop UI -&gt; Files &amp; Editor. Jarvis desktop UI -&gt; Terminals &amp; Utilities (hosts). Jarvis desktop UI -&gt; Documents &amp; RAG. Jarvis desktop UI -&gt; Integrations &amp; MCP. Chat &amp; Voice -&gt; Shared state &amp; policy (uses). Files &amp; Editor -&gt; Shared state &amp; policy (edits). Terminals &amp; Utilities -&gt; Shared state &amp; policy (runs). Documents &amp; RAG -&gt; Shared state &amp; policy (indexes). Integrations &amp; MCP -&gt; Shared state &amp; policy (connects).</desc>
+  <style>
+    svg {
+      font-family: "Segoe UI", system-ui, -apple-system, BlinkMacSystemFont, Arial, sans-serif;
+    }
+    text { user-select: text; -webkit-user-select: text; cursor: text; }
+    .frame { fill: #101318; stroke: #303840; }
+    .node { fill: #1a2028; stroke: #4b5969; }
+    .first .node { fill: #1b222c; stroke: #5b7089; }
+    .last .node { fill: #192521; stroke: #516c61; }
+    .label { fill: #eef2f5; font-weight: 650; }
+    .detail { fill: #bfccd7; }
+    .edge, .arrow {
+      fill: none;
+      stroke: #9aa8b6;
+      stroke-width: 1.7px;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+    }
+    .verb { fill: #c3ced9; text-anchor: middle; }
+  </style>
+  <defs><marker id="arrowhead" markerUnits="userSpaceOnUse" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="10" markerHeight="10" orient="auto"><path class="arrow" d="M2 2 9 5 2 8"/></marker></defs>
+  <rect class="frame" x="1" y="1" width="878" height="412" rx="10"/>
+  <path class="edge" d="M237 187H246Q252 187 252 181V57Q252 51 258 51H337" marker-end="url(#arrowhead)"/>
+  <path class="edge" d="M237 197H255Q261 197 261 191V135Q261 129 267 129H337" marker-end="url(#arrowhead)"/>
+  <path class="edge" d="M237 207H337" marker-end="url(#arrowhead)"/>
+  <path class="edge" d="M237 217H255Q261 217 261 223V279Q261 285 267 285H337" marker-end="url(#arrowhead)"/>
+  <path class="edge" d="M237 227H246Q252 227 252 233V357Q252 363 258 363H337" marker-end="url(#arrowhead)"/>
+  <path class="edge" d="M557 51H636Q642 51 642 57V181Q642 187 648 187H657" marker-end="url(#arrowhead)"/>
+  <path class="edge" d="M557 129H627Q633 129 633 135V191Q633 197 639 197H657" marker-end="url(#arrowhead)"/>
+  <path class="edge" d="M557 207H657" marker-end="url(#arrowhead)"/>
+  <path class="edge" d="M557 285H627Q633 285 633 279V223Q633 217 639 217H657" marker-end="url(#arrowhead)"/>
+  <path class="edge" d="M557 363H636Q642 363 642 357V233Q642 227 648 227H657" marker-end="url(#arrowhead)"/>
+  <text class="verb" x="287" y="198" font-size="12.5"><tspan x="287" dy="0">hosts</tspan></text>
+  <text class="verb" x="596" y="42" font-size="12.5"><tspan x="596" dy="0">uses</tspan></text>
+  <text class="verb" x="592" y="120" font-size="12.5"><tspan x="592" dy="0">edits</tspan></text>
+  <text class="verb" x="607" y="198" font-size="12.5"><tspan x="607" dy="0">runs</tspan></text>
+  <text class="verb" x="592" y="276" font-size="12.5"><tspan x="592" dy="0">indexes</tspan></text>
+  <text class="verb" x="596" y="354" font-size="12.5"><tspan x="596" dy="0">connects</tspan></text>
+  <g class="first" role="graphics-symbol" aria-label="Jarvis desktop UI, apps/desktop/src/, apps/desktop/workbench/">
+  <rect class="node" x="22" y="173" width="215" height="68" rx="7"/>
+  <text class="label" x="34" y="195" font-size="16"><tspan x="34" dy="0">Jarvis desktop UI</tspan></text>
+  <text class="detail" x="34" y="214" font-size="13.5"><tspan x="34" dy="0">apps/desktop/src/</tspan><tspan x="34" dy="16">apps/desktop/workbench/</tspan></text>
+  </g>
+  <g class="middle" role="graphics-symbol" aria-label="Chat &amp; Voice, Streaming · F4/F7/F9">
+  <rect class="node" x="342" y="25" width="215" height="52" rx="7"/>
+  <text class="label" x="354" y="47" font-size="16"><tspan x="354" dy="0">Chat &amp; Voice</tspan></text>
+  <text class="detail" x="354" y="66" font-size="13.5"><tspan x="354" dy="0">Streaming · F4/F7/F9</tspan></text>
+  </g>
+  <g class="middle" role="graphics-symbol" aria-label="Files &amp; Editor, Windows · WSL · AI diffs">
+  <rect class="node" x="342" y="103" width="215" height="52" rx="7"/>
+  <text class="label" x="354" y="125" font-size="16"><tspan x="354" dy="0">Files &amp; Editor</tspan></text>
+  <text class="detail" x="354" y="144" font-size="13.5"><tspan x="354" dy="0">Windows · WSL · AI diffs</tspan></text>
+  </g>
+  <g class="middle" role="graphics-symbol" aria-label="Terminals &amp; Utilities, Ghostty PTY · terax-cli">
+  <rect class="node" x="342" y="181" width="215" height="52" rx="7"/>
+  <text class="label" x="354" y="203" font-size="16"><tspan x="354" dy="0">Terminals &amp; Utilities</tspan></text>
+  <text class="detail" x="354" y="222" font-size="13.5"><tspan x="354" dy="0">Ghostty PTY · terax-cli</tspan></text>
+  </g>
+  <g class="middle" role="graphics-symbol" aria-label="Documents &amp; RAG, Uploads · citations">
+  <rect class="node" x="342" y="259" width="215" height="52" rx="7"/>
+  <text class="label" x="354" y="281" font-size="16"><tspan x="354" dy="0">Documents &amp; RAG</tspan></text>
+  <text class="detail" x="354" y="300" font-size="13.5"><tspan x="354" dy="0">Uploads · citations</tspan></text>
+  </g>
+  <g class="middle" role="graphics-symbol" aria-label="Integrations &amp; MCP, rmcp · browser · keys">
+  <rect class="node" x="342" y="337" width="215" height="52" rx="7"/>
+  <text class="label" x="354" y="359" font-size="16"><tspan x="354" dy="0">Integrations &amp; MCP</tspan></text>
+  <text class="detail" x="354" y="378" font-size="13.5"><tspan x="354" dy="0">rmcp · browser · keys</tspan></text>
+  </g>
+  <g class="last" role="graphics-symbol" aria-label="Shared state &amp; policy, One model catalogue, One approval queue">
+  <rect class="node" x="662" y="173" width="195" height="68" rx="7"/>
+  <text class="label" x="674" y="195" font-size="16"><tspan x="674" dy="0">Shared state &amp; policy</tspan></text>
+  <text class="detail" x="674" y="214" font-size="13.5"><tspan x="674" dy="0">One model catalogue</tspan><tspan x="674" dy="16">One approval queue</tspan></text>
   </g>
 </svg>

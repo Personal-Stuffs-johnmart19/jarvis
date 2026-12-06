@@ -1,5 +1,7 @@
 # Setup
 
+![Jarvis configuration templates, OS keyring credentials, binary manifest, and portable launch](../.github/assets/config-and-binaries.svg)
+
 Run `START.cmd` to launch Jarvis. On first run (or if the environment needs repair), `START.cmd` automatically runs quiet setup (`tools/setup_local.ps1`), checks the SHA-256-selected portable in `desktop-bin/manifest.json`, and launches Jarvis immediately. If the desktop binary is missing, `START.cmd` offers to rebuild it via `BUILD.cmd`. Python services remain separate from the native executable; a lone EXE is not the entire installation.
 
 Use `START.cmd --setup` (or `--repair`) to re-run environment setup with optional `-Python "C:\Path with spaces\python.exe"` or `-NonInteractive`, `START.cmd --cli <args>` for CLI diagnostics, and `BUILD.cmd` (or `BUILD.cmd --check`) to build the desktop binary. Pass application options directly to `START.cmd`, for example `START.cmd --model <supported-id>`. Cold startup preserves these application options after setup.

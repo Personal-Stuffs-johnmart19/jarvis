@@ -1,6 +1,4 @@
-<p align="center">
-  <img src=".github/assets/hero.svg" alt="Jarvis: Windows desktop assistant with shared chat, files, editor, terminals, tools and voice" width="880" />
-</p>
+![Jarvis: Windows desktop assistant with shared chat, files, editor, terminals, tools and voice](.github/assets/hero.svg)
 
 # Jarvis
 
@@ -17,9 +15,7 @@ A Windows desktop assistant with shared chat, files, editor, terminals, tools an
 
 ## Surfaces and capabilities
 
-<p align="center">
-  <img src=".github/assets/workspace.svg" alt="Jarvis surfaces: Chat and Voice, Files and Editor, Terminals and Utilities, Models and Providers, Documents and RAG, Integrations and MCP" width="880" />
-</p>
+![Jarvis surfaces: Chat and Voice, Files and Editor, Terminals and Utilities, Documents and RAG, Integrations and MCP](.github/assets/workspace.svg)
 
 - Common cloud/local chat model selection, tool catalogue and approval flow across **Chat** and **Files & Tools**.
 - Windows drives and WSL workspaces, live unsaved editor context, interactive AI diff tabs, file attachments and an uploaded document library.
@@ -42,9 +38,7 @@ The installer checks Python dependencies and WebView2. Runtime and model downloa
 
 ## Models and speech
 
-<p align="center">
-  <img src=".github/assets/models-and-speech.svg" alt="Models, providers and speech: cloud and local chat models share one catalogue while speech recognition, synthesis and speakers stay separate" width="880" />
-</p>
+![Models, providers and speech: cloud and local chat models share one catalogue while speech recognition, synthesis and speakers stay separate](.github/assets/models-and-speech.svg)
 
 - **Models & Providers** selects shared chat defaults and independent autocomplete models; **Integrations** owns connections and OS keyring credentials.
 - **Vulkan/GPU execution** is preferred where supported (`llama.cpp`, Supertonic `audio.cpp`); CPU-only engines such as Piper ONNX stay explicitly labelled and opt-in.
@@ -54,9 +48,7 @@ See [Models](docs/MODELS.md), [native download contract](docs/MODEL_DOWNLOADS.md
 
 ## Approvals and boundaries
 
-<p align="center">
-  <img src=".github/assets/safety-and-approvals.svg" alt="Jarvis safety boundaries: Explicit Approvals, Path Boundaries, Safe Compaction and Process Cleanup" width="880" />
-</p>
+![Jarvis safety boundaries: Explicit Approvals, Path Boundaries, Safe Compaction and Process Cleanup](.github/assets/safety-and-approvals.svg)
 
 - Mutating file operations, shell/utility commands, workspace/terminal RAG imports and MCP tool calls require explicit user approval; models cannot self-approve pending actions.
 - Canonical workspace boundaries, read-before-edit checks, protected secret/credential path rules and OS keyring references apply uniformly across cloud and local models.
@@ -64,14 +56,15 @@ See [Models](docs/MODELS.md), [native download contract](docs/MODEL_DOWNLOADS.md
 
 ## How it works
 
-<p align="center">
-  <img src=".github/assets/architecture.svg" alt="How Jarvis fits together: START.cmd launches the manifest-selected Tauri desktop host over private stdio to local_mode.desktop_host, coordinating React surfaces, Rust native modules, Python services and local or cloud runtimes" width="880" />
-</p>
+![How Jarvis fits together: START.cmd launches the manifest-selected Tauri desktop host over private stdio to backend/local_mode/desktop_host.py](.github/assets/architecture.svg)
 
 `START.cmd` → `launch_local.py` → manifest-selected Tauri desktop → private stdio bridge → `local_mode.desktop_host`. See [Architecture](docs/ARCHITECTURE.md) for module ownership, execution invariants and state layout.
 
 ## Documentation
 
+![Jarvis repository folder map across apps, backend, config, desktop-bin, docs, tests, and tools](.github/assets/repository-map.svg)
+
+- [Visual maps and folder directory](docs/MAPS.md)
 - [Documentation index](docs/README.md)
 - [Setup and diagnostics](docs/SETUP.md)
 - [CLI and environment](docs/CLI.md)

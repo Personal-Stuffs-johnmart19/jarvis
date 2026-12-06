@@ -1,6 +1,4 @@
-<p align="center">
-  <img src="../.github/assets/hero.svg" alt="Jarvis: Windows desktop assistant with shared chat, files, editor, terminals, tools and voice" width="880" />
-</p>
+![Jarvis documentation map across core guides, capability contracts, development audits, and notices](../.github/assets/docs-map.svg)
 
 # Jarvis documentation
 
@@ -8,6 +6,7 @@ Documentation has one English source. Translations belong in application locale 
 
 | Topic | Guide |
 | --- | --- |
+| Folder maps and standalone SVGs | [Visual maps](MAPS.md) |
 | Install, start and diagnose | [Setup](SETUP.md) |
 | Shared services and execution boundaries | [Architecture](ARCHITECTURE.md) |
 | Models, downloads and activation | [Models](MODELS.md), [native download contract](MODEL_DOWNLOADS.md) |

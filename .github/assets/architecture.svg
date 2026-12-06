@@ -1,130 +1,60 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 360" width="960" height="360" role="img" aria-label="How Jarvis fits together: START.cmd launches the manifest-selected Tauri desktop host over private stdio to local_mode.desktop_host, coordinating React surfaces, Rust native modules, Python services and local or cloud runtimes">
-  <title>How Jarvis fits together</title>
-  <defs>
-    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
-      <stop offset="0%" stop-color="#0b1324"/>
-      <stop offset="100%" stop-color="#101c34"/>
-    </linearGradient>
-    <linearGradient id="accentBar" x1="0" y1="0" x2="1" y2="0">
-      <stop offset="0%" stop-color="#38bdf8"/>
-      <stop offset="40%" stop-color="#60a5fa"/>
-      <stop offset="72%" stop-color="#818cf8"/>
-      <stop offset="100%" stop-color="#7fe4ca"/>
-    </linearGradient>
-    <pattern id="grid" width="24" height="24" patternUnits="userSpaceOnUse">
-      <path d="M 24 0 L 0 0 0 24" fill="none" stroke="#243654" stroke-width="0.7" opacity="0.45"/>
-    </pattern>
-    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
-      <path d="M0 0 L10 5 L0 10 Z" fill="#60a5fa"/>
-    </marker>
-  </defs>
-
-  <rect width="960" height="360" rx="12" fill="url(#bg)"/>
-  <rect width="960" height="360" rx="12" fill="url(#grid)"/>
-  <rect x="0.75" y="0.75" width="958.5" height="358.5" rx="11.25" fill="none" stroke="#293d60" stroke-width="1.5"/>
-  <rect x="1" y="1" width="958" height="3.5" rx="1.75" fill="url(#accentBar)"/>
-
-  <g font-family="Segoe UI, -apple-system, BlinkMacSystemFont, Inter, Arial, sans-serif">
-    <text x="30" y="42" fill="#e9efff" font-size="18" font-weight="800">How Jarvis fits together</text>
-    <text x="930" y="42" fill="#8ea3c4" font-size="12" text-anchor="end">Manifest-selected Tauri host and Python services over private stdio</text>
-
-    <g font-size="10.5" font-weight="700" fill="#8ea3c4" letter-spacing="0.6">
-      <text x="30" y="72">1 · LAUNCH</text>
-      <text x="246" y="72">2 · REACT SURFACES</text>
-      <text x="462" y="72">3 · NATIVE RUST HOST</text>
-      <text x="698" y="72">4 · PYTHON &amp; RUNTIMES</text>
-    </g>
-
-    <!-- Column 1: Launch (width 192) -->
-    <g transform="translate(30 82)">
-      <rect width="192" height="72" rx="9" fill="#152440" stroke="#2b4166"/>
-      <text x="14" y="24" fill="#e9efff" font-size="13" font-weight="700">Entrypoints</text>
-      <text x="14" y="44" fill="#cbd8f0" font-size="11" font-family="Consolas, Menlo, monospace">START.cmd</text>
-      <text x="14" y="60" fill="#cbd8f0" font-size="11" font-family="Consolas, Menlo, monospace">BUILD.cmd</text>
-    </g>
-    <g transform="translate(30 168)">
-      <rect width="192" height="118" rx="9" fill="#152440" stroke="#2b4166"/>
-      <text x="14" y="24" fill="#e9efff" font-size="13" font-weight="700">Portable Bootstrap</text>
-      <text x="14" y="46" fill="#cbd8f0" font-size="11" font-family="Consolas, Menlo, monospace">local_mode.launch</text>
-      <text x="14" y="66" fill="#cbd8f0" font-size="11">Verifies manifest EXE</text>
-      <text x="14" y="84" fill="#cbd8f0" font-size="11">Checks Python &amp; WebView2</text>
-      <text x="14" y="102" fill="#8ea3c4" font-size="10.5">Spawns private stdio bridge</text>
-    </g>
-    <path d="M126 154 V166" stroke="#60a5fa" stroke-width="1.6" marker-end="url(#arrow)"/>
-
-    <!-- Column 2: React Surfaces (width 192) -->
-    <g transform="translate(246 82)">
-      <rect width="192" height="60" rx="9" fill="#152440" stroke="#2b4166"/>
-      <rect x="0" y="12" width="3" height="36" rx="1.5" fill="#38bdf8"/>
-      <text x="14" y="26" fill="#e9efff" font-size="13" font-weight="700">Main Shell</text>
-      <text x="14" y="45" fill="#cbd8f0" font-size="11" font-family="Consolas, Menlo, monospace">apps/desktop/src/</text>
-    </g>
-    <g transform="translate(246 150)">
-      <rect width="192" height="60" rx="9" fill="#152440" stroke="#2b4166"/>
-      <rect x="0" y="12" width="3" height="36" rx="1.5" fill="#7fe4ca"/>
-      <text x="14" y="26" fill="#e9efff" font-size="13" font-weight="700">Files &amp; Tools</text>
-      <text x="14" y="45" fill="#cbd8f0" font-size="11" font-family="Consolas, Menlo, monospace">workbench/src/</text>
-    </g>
-    <g transform="translate(246 218)">
-      <rect width="192" height="68" rx="9" fill="#152440" stroke="#2b4166"/>
-      <rect x="0" y="12" width="3" height="44" rx="1.5" fill="#a78bfa"/>
-      <text x="14" y="26" fill="#e9efff" font-size="13" font-weight="700">Shared Settings</text>
-      <text x="14" y="45" fill="#cbd8f0" font-size="11">Persistent iframe, themes,</text>
-      <text x="14" y="60" fill="#8ea3c4" font-size="10.5">shortcuts &amp; EN/RU locales</text>
-    </g>
-    <path d="M222 226 C234 226 234 112 244 112" fill="none" stroke="#60a5fa" stroke-width="1.6" marker-end="url(#arrow)"/>
-
-    <!-- Column 3: Native Rust Host (width 212) -->
-    <g transform="translate(462 82)">
-      <rect width="212" height="204" rx="9" fill="#172a4c" stroke="#4f75b8" stroke-width="1.4"/>
-      <text x="16" y="28" fill="#abc3ff" font-size="13" font-weight="700">Tauri + workbench-core</text>
-      <text x="16" y="54" fill="#cbd8f0" font-size="11">Windows &amp; WSL FS / PTY</text>
-      <text x="16" y="71" fill="#cbd8f0" font-size="11">and workspace boundaries</text>
-      <text x="16" y="98" fill="#cbd8f0" font-size="11">Job Object process trees</text>
-      <text x="16" y="115" fill="#cbd8f0" font-size="11">&amp; utility execution</text>
-      <text x="16" y="142" fill="#cbd8f0" font-size="11">Native rmcp MCP client</text>
-      <text x="16" y="159" fill="#cbd8f0" font-size="11">&amp; pinned model downloads</text>
-      <text x="16" y="186" fill="#8ea3c4" font-size="10.5">OS keyring · private stdio</text>
-    </g>
-    <path d="M438 112 H460" stroke="#60a5fa" stroke-width="1.6" marker-end="url(#arrow)"/>
-    <path d="M438 180 H460" stroke="#60a5fa" stroke-width="1.6" marker-end="url(#arrow)"/>
-    <path d="M438 252 H460" stroke="#60a5fa" stroke-width="1.6" marker-end="url(#arrow)"/>
-
-    <!-- Column 4: Python & Runtimes (width 232) -->
-    <g transform="translate(698 82)">
-      <rect width="232" height="45" rx="9" fill="#152440" stroke="#2b4166"/>
-      <circle cx="16" cy="22.5" r="4" fill="#38bdf8"/>
-      <text x="28" y="20" fill="#e9efff" font-size="12.5" font-weight="700">Python Backend</text>
-      <text x="28" y="36" fill="#8ea3c4" font-size="10.5">desktop_host &amp; services.py</text>
-    </g>
-    <g transform="translate(698 135)">
-      <rect width="232" height="45" rx="9" fill="#152440" stroke="#2b4166"/>
-      <circle cx="16" cy="22.5" r="4" fill="#7fe4ca"/>
-      <text x="28" y="20" fill="#e9efff" font-size="12.5" font-weight="700">Model Backends</text>
-      <text x="28" y="36" fill="#8ea3c4" font-size="10.5">llama.cpp · LM Studio · Ollama · Cloud</text>
-    </g>
-    <g transform="translate(698 188)">
-      <rect width="232" height="45" rx="9" fill="#152440" stroke="#2b4166"/>
-      <circle cx="16" cy="22.5" r="4" fill="#a78bfa"/>
-      <text x="28" y="20" fill="#e9efff" font-size="12.5" font-weight="700">Speech &amp; Audio</text>
-      <text x="28" y="36" fill="#8ea3c4" font-size="10.5">audio.cpp · Piper · Whisper · Vosk</text>
-    </g>
-    <g transform="translate(698 241)">
-      <rect width="232" height="45" rx="9" fill="#152440" stroke="#2b4166" stroke-dasharray="4 3"/>
-      <circle cx="16" cy="22.5" r="4" fill="#fbbf24"/>
-      <text x="28" y="20" fill="#e9efff" font-size="12.5" font-weight="700">Documents &amp; Browser</text>
-      <text x="28" y="36" fill="#8ea3c4" font-size="10.5">SQLite RAG · Chrome/CDP · Telegram</text>
-    </g>
-    <path d="M674 104 H696" stroke="#60a5fa" stroke-width="1.6" marker-end="url(#arrow)"/>
-    <path d="M674 157 H696" stroke="#60a5fa" stroke-width="1.6" marker-end="url(#arrow)"/>
-    <path d="M674 210 H696" stroke="#60a5fa" stroke-width="1.6" marker-end="url(#arrow)"/>
-    <path d="M674 263 H696" stroke="#60a5fa" stroke-width="1.6" stroke-dasharray="4 3" marker-end="url(#arrow)"/>
-
-    <!-- Storage bar -->
-    <g transform="translate(30 304)">
-      <rect width="900" height="36" rx="9" fill="#13213c" stroke="#2b4166"/>
-      <text x="16" y="23" fill="#abc3ff" font-size="12" font-weight="700">Local state</text>
-      <text x="104" y="23" fill="#cbd8f0" font-size="11.5"><tspan font-family="Consolas, Menlo, monospace">data/</tspan> settings &amp; <tspan font-family="Consolas, Menlo, monospace">documents.sqlite</tspan>  ·  OS keyring secrets  ·  <tspan font-family="Consolas, Menlo, monospace">models/</tspan> weights  ·  <tspan font-family="Consolas, Menlo, monospace">.cache/</tspan> QA &amp; downloads</text>
-    </g>
+<!-- Generated by tools/render_visual_maps.py. Edit tools/visual_map_graphs.py. -->
+<svg xmlns="http://www.w3.org/2000/svg" width="880" height="180" viewBox="0 0 880 180" role="graphics-document document" aria-labelledby="graph-title graph-desc">
+  <title id="graph-title">Runtime architecture</title>
+  <desc id="graph-desc">Windows launcher -&gt; Tauri native host (starts). Windows launcher -&gt; React &amp; Workbench (loads). Tauri native host -&gt; Rust native core (native IPC). React &amp; Workbench -&gt; Python stdio host (stdio RPC).</desc>
+  <style>
+    svg {
+      font-family: "Segoe UI", system-ui, -apple-system, BlinkMacSystemFont, Arial, sans-serif;
+    }
+    text { user-select: text; -webkit-user-select: text; cursor: text; }
+    .frame { fill: #101318; stroke: #303840; }
+    .node { fill: #1a2028; stroke: #4b5969; }
+    .first .node { fill: #1b222c; stroke: #5b7089; }
+    .last .node { fill: #192521; stroke: #516c61; }
+    .label { fill: #eef2f5; font-weight: 650; }
+    .detail { fill: #bfccd7; }
+    .edge, .arrow {
+      fill: none;
+      stroke: #9aa8b6;
+      stroke-width: 1.7px;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+    }
+    .verb { fill: #c3ced9; text-anchor: middle; }
+  </style>
+  <defs><marker id="arrowhead" markerUnits="userSpaceOnUse" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="10" markerHeight="10" orient="auto"><path class="arrow" d="M2 2 9 5 2 8"/></marker></defs>
+  <rect class="frame" x="1" y="1" width="878" height="178" rx="10"/>
+  <path class="edge" d="M217 85H226Q232 85 232 79V57Q232 51 238 51H327" marker-end="url(#arrowhead)"/>
+  <path class="edge" d="M217 95H226Q232 95 232 101V123Q232 129 238 129H327" marker-end="url(#arrowhead)"/>
+  <path class="edge" d="M547 51H657" marker-end="url(#arrowhead)"/>
+  <path class="edge" d="M547 129H657" marker-end="url(#arrowhead)"/>
+  <text class="verb" x="282" y="42" font-size="12.5"><tspan x="282" dy="0">starts</tspan></text>
+  <text class="verb" x="282" y="120" font-size="12.5"><tspan x="282" dy="0">loads</tspan></text>
+  <text class="verb" x="602" y="42" font-size="12.5"><tspan x="602" dy="0">native IPC</tspan></text>
+  <text class="verb" x="602" y="120" font-size="12.5"><tspan x="602" dy="0">stdio RPC</tspan></text>
+  <g class="first" role="graphics-symbol" aria-label="Windows launcher, START.cmd, local_mode/launch.py">
+  <rect class="node" x="22" y="56" width="195" height="68" rx="7"/>
+  <text class="label" x="34" y="78" font-size="16"><tspan x="34" dy="0">Windows launcher</tspan></text>
+  <text class="detail" x="34" y="97" font-size="13.5"><tspan x="34" dy="0">START.cmd</tspan><tspan x="34" dy="16">local_mode/launch.py</tspan></text>
+  </g>
+  <g class="middle" role="graphics-symbol" aria-label="Tauri native host, desktop-bin/manifest.json, apps/desktop/src-tauri/">
+  <rect class="node" x="332" y="17" width="215" height="68" rx="7"/>
+  <text class="label" x="344" y="39" font-size="16"><tspan x="344" dy="0">Tauri native host</tspan></text>
+  <text class="detail" x="344" y="58" font-size="13.5"><tspan x="344" dy="0">desktop-bin/manifest.json</tspan><tspan x="344" dy="16">apps/desktop/src-tauri/</tspan></text>
+  </g>
+  <g class="middle" role="graphics-symbol" aria-label="React &amp; Workbench, apps/desktop/src/, apps/desktop/workbench/">
+  <rect class="node" x="332" y="95" width="215" height="68" rx="7"/>
+  <text class="label" x="344" y="117" font-size="16"><tspan x="344" dy="0">React &amp; Workbench</tspan></text>
+  <text class="detail" x="344" y="136" font-size="13.5"><tspan x="344" dy="0">apps/desktop/src/</tspan><tspan x="344" dy="16">apps/desktop/workbench/</tspan></text>
+  </g>
+  <g class="last" role="graphics-symbol" aria-label="Rust native core, workbench-core/, PTY · MCP · downloads">
+  <rect class="node" x="662" y="17" width="195" height="68" rx="7"/>
+  <text class="label" x="674" y="39" font-size="16"><tspan x="674" dy="0">Rust native core</tspan></text>
+  <text class="detail" x="674" y="58" font-size="13.5"><tspan x="674" dy="0">workbench-core/</tspan><tspan x="674" dy="16">PTY · MCP · downloads</tspan></text>
+  </g>
+  <g class="last" role="graphics-symbol" aria-label="Python stdio host, backend/local_mode/, desktop_host.py">
+  <rect class="node" x="662" y="95" width="195" height="68" rx="7"/>
+  <text class="label" x="674" y="117" font-size="16"><tspan x="674" dy="0">Python stdio host</tspan></text>
+  <text class="detail" x="674" y="136" font-size="13.5"><tspan x="674" dy="0">backend/local_mode/</tspan><tspan x="674" dy="16">desktop_host.py</tspan></text>
   </g>
 </svg>

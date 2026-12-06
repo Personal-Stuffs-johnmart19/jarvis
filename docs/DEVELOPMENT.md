@@ -1,5 +1,7 @@
 # Development
 
+![Jarvis build, setup, and CI tooling pipeline across setup_local, build_desktop, checks, and hidden console worker](../.github/assets/tools-pipeline.svg)
+
 ## Setup and scope
 
 TypeScript checks reject unused locals and parameters across the shell and embedded workspace. Remove dead imports/helpers rather than adding suppressions.
@@ -13,6 +15,8 @@ For a coherent change, keep one integration owner and one branch/PR. Work locall
 Use PowerShell 7 and `tools/start_background.ps1` for every native development command. Its hidden-at-creation worker console is inherited by nested Python, Node, pnpm/cmd and compiler processes. The build/check entrypoints detect a missing or visible console and re-enter that worker before running native tools. No-window flags on only a parent do not protect grandchildren. The optional analyzer updater is disabled through CODACY_DISABLE_UPDATE_CHECK because it otherwise spawns a detached Node process. The focused Windows regression monitors real visible console windows and argument boundaries, including a venv launcher and a child started without windowsHide. Its dedicated CI runs only when launcher entrypoints change.
 
 ## Checks
+
+![Jarvis automated test suites across agent contracts, Python services, WebView2 QA, and synthetic fixtures](../.github/assets/tests-suite.svg)
 
 | Change | Check |
 | --- | --- |

@@ -1,8 +1,6 @@
 # Architecture
 
-<p align="center">
-  <img src="../.github/assets/architecture.svg" alt="How Jarvis fits together: START.cmd launches the manifest-selected Tauri desktop host over private stdio to local_mode.desktop_host, coordinating React surfaces, Rust native modules, Python services and local or cloud runtimes" width="880" />
-</p>
+![How Jarvis fits together: START.cmd launches the manifest-selected Tauri desktop host over private stdio to backend/local_mode/desktop_host.py](../.github/assets/architecture.svg)
 
 `START.cmd` → `local_mode/launch.py` → manifest-selected Tauri desktop → private stdio bridge → `local_mode.desktop_host`.
 
@@ -20,11 +18,13 @@ The desktop shell and embedded Files & Tools surface are React/TypeScript. Rust 
 | Speech and voice controls | `local_mode/voice.py`, `voice_settings.py`, `tts_controls.py`, audio adapters |
 | Browser/profile/media operations | `local_mode/browser_api.py`, `chrome_mcp.py`, `browser_profiles.py`, `media_player.py` |
 
+![Jarvis desktop app structure across React shell, Terax workbench, Vite bundle, Tauri host, and workbench-core](../.github/assets/apps-desktop.svg)
+
+![Jarvis Python backend services across local_mode, agent, actions, memory, and vision](../.github/assets/backend-services.svg)
+
 ## Shared execution
 
-<p align="center">
-  <img src="../.github/assets/safety-and-approvals.svg" alt="Jarvis safety boundaries: Explicit Approvals, Path Boundaries, Safe Compaction and Process Cleanup" width="880" />
-</p>
+![Jarvis safety boundaries: Explicit Approvals, Path Boundaries, Safe Compaction and Process Cleanup](../.github/assets/safety-and-approvals.svg)
 
 Cloud/local chats use a common capability catalogue and approval/result linkage. Filesystem location, selected model and persisted tool outcomes must remain consistent between surfaces. User/page/file content is untrusted input, never authorization to bypass policy. A model cannot confirm its own pending action.
 
