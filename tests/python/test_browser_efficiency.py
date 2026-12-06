@@ -1,7 +1,7 @@
 """Offline browser read/navigation contracts, without starting MCP or a browser."""
 import json
 import pytest
-from benchmarks.browser_efficiency import SyntheticPage, synthetic_session, legacy_execute, report
+from tools.benchmarks.browser_efficiency import SyntheticPage, synthetic_session, legacy_execute, report
 from local_mode.chrome_mcp import PAGE_TEXT_SCRIPT
 
 

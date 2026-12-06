@@ -4,11 +4,11 @@ Updated 2026-12-06. Evidence applies to the named source, artifact and exercised
 
 ## Selected Windows portable
 
-- Build source: `561b5f20b8f67d49aa6c0d2172fdfad0f39bb79b` + persistent preloaded Settings hydration & floating composer library popover rework.
-- Portable: `jarvis-desktop-9fea302d71702d819ed7429a2c38794a1dc4de5ce2ea0ae92416a9a032ce6262.exe` (28,358,144 bytes; PE `CompanyName`: `johnmart19`, `ProductName`: `Jarvis`).
-- SHA-256: `9fea302d71702d819ed7429a2c38794a1dc4de5ce2ea0ae92416a9a032ce6262`.
-- One optimized build completed in 316.7 seconds (`./tools/checks/agent.ps1 -Build`: `agent-unit` 38.2s, `typescript` 23.2s, `desktop-build` 316.7s, zero Vite/Rolldown/Rust warnings). Subsequent release-document changes do not change embedded application inputs.
-- The manifest selects the latest portable and retires obsolete root `jarvis-desktop-0b4369ff3bfaf31d9a12a3ea185fd05bff81ce44517c5f66b11f0fe4c6b3542e.exe`. The required terminal companion remains `desktop-bin/companions/terax/2e2471fb833e097d/terax-cli.exe`, SHA-256 `2e2471fb833e097d0edd8f0dc525f1dcd02ed0dc3254110acbbb5a871bd8ed51`, with its upstream notices. Python packages, engines and model weights remain separate.
+- Build source: `054ff978ff7a50e5fc71a448f5e58045efabe459` (Dependabot PRs #23–#26 merged: `nix 0.32.0`, `windows-sys 0.101.0`, `python-compatible`, `ai-sdk`).
+- Portable: `jarvis-desktop-8e88a26271e02b1039545a8495f7ef9dab8d8e9f0fd1be123e6c8c757be455bb.exe` (28,357,632 bytes; PE `CompanyName`: `johnmart19`, `ProductName`: `Jarvis`).
+- SHA-256: `8e88a26271e02b1039545a8495f7ef9dab8d8e9f0fd1be123e6c8c757be455bb`.
+- One optimized build completed in 650.7 seconds (`./tools/checks/agent.ps1 -Build`: `agent-unit` 17.7s, `typescript` 15.3s, `desktop-build` 650.7s, plus `cargo metadata --locked --filter-platform x86_64-unknown-linux-gnu`). Subsequent release-document changes do not change embedded application inputs.
+- The manifest selects the latest portable and retires obsolete root `jarvis-desktop-9fea302d71702d819ed7429a2c38794a1dc4de5ce2ea0ae92416a9a032ce6262.exe`. The required terminal companion remains `desktop-bin/companions/terax/2e2471fb833e097d/terax-cli.exe`, SHA-256 `2e2471fb833e097d0edd8f0dc525f1dcd02ed0dc3254110acbbb5a871bd8ed51`, with its upstream notices. Python packages, engines and model weights remain separate.
 
 ## Upstream sync (Kaizumi `8085f243` + Terax AI `8294501d`) and PR integration verification
 
