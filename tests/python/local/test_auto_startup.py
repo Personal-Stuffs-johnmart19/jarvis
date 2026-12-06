@@ -44,7 +44,8 @@ class AutoStartupTests(unittest.TestCase):
             root = Path(folder)
             (root / "requirements").mkdir()
             (root / "requirements/full.lock.txt").write_text("fixture==1")
-            (root / "setup_local.ps1").write_text("# fixture")
+            (root / "tools").mkdir()
+            (root / "tools/setup_local.ps1").write_text("# fixture")
             (root / "model.bin").write_bytes(b"model")
             child = root / "check.py"
             child.write_text("""from pathlib import Path

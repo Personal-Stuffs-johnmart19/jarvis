@@ -26,7 +26,7 @@ def fingerprint(root: Path = ROOT) -> str:
     # Установщик использует python.exe, ярлык pythonw.exe: это одно окружение.
     identity = (str(Path(sys.executable).parent), sys.prefix, sys.version)
     digest = hashlib.sha256(repr(identity).encode())
-    for name in ("requirements/full.lock.txt", "setup_local.ps1"):
+    for name in ("requirements/full.lock.txt", "tools/setup_local.ps1"):
         digest.update(name.encode())
         digest.update((root / name).read_bytes())
     # Vulkan необязателен: отсутствие GPU/модели не должно блокировать Silero CPU.
@@ -110,7 +110,7 @@ def _run_repair(root: Path) -> None:
         output.write("\n=== Автоматическое восстановление окружения ===\n")
         output.flush()
         result = subprocess.run([str(powershell), "-NoProfile", "-ExecutionPolicy", "Bypass", "-File",
-                                 str(root / "setup_local.ps1"), "-NonInteractive"], cwd=root,
+                                 str(root / "tools/setup_local.ps1"), "-NonInteractive"], cwd=root,
                                 stdout=output, stderr=subprocess.STDOUT,
                                 env={**os.environ, "PYTHONUTF8": "1", "PYTHONIOENCODING": "utf-8"},
                                 creationflags=subprocess.CREATE_NO_WINDOW)

@@ -13,7 +13,7 @@ def _show_startup_error(log: Path, detail: str = "") -> None:
     text = (f"Could not start Jarvis.\nStartup log: {log}\n"
             "Native host log: data/logs/desktop-native.log\n"
             "Repair log: data/logs/repair.log\n"
-            "Review the logs or run INSTALL.cmd to repair the environment.")
+            "Review the logs or run START.cmd --repair to repair the environment.")
     if detail:
         text += "\n\n" + detail
     try:

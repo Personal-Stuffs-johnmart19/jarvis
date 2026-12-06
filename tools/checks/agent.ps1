@@ -1,4 +1,4 @@
-#Requires -Version 7.0
+﻿#Requires -Version 7.0
 param([switch]$UI, [switch]$FullPython, [switch]$Build)
 $ErrorActionPreference = 'Stop'
 $taskRoot = (Split-Path (Split-Path $PSScriptRoot))
@@ -37,7 +37,7 @@ $qaPython = Join-Path $taskRoot '.cache/qa-tools/Scripts/python.exe'
 if ($FullPython) { Check-Stage 'python' { & $qaPython -X utf8 -m pytest -q } }
 if ($Build) {
     $env:RUSTUP_TOOLCHAIN = 'stable'
-    Check-Stage 'desktop-build' { & "$taskRoot/build_desktop.ps1" }
+    Check-Stage 'desktop-build' { & "$taskRoot/tools/build_desktop.ps1" }
 } elseif ($UI) {
     Check-Stage 'frontend-build' {
         Push-Location "$taskRoot/apps/desktop"

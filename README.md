@@ -33,10 +33,10 @@ Model modalities, tools, runtimes and credentials determine what is usable. Inst
 ## Start
 
 1. Keep the checkout in a permanent folder.
-2. Run **INSTALL.cmd** for first-time setup.
-3. Launch **START.cmd**.
-4. Configure credentials/endpoints in **Settings → Integrations**, then select a model in **Models & Providers**.
-5. Configure speech separately in **Speech & Voice**. The camera is optional and off by default.
+2. Launch **START.cmd** — it automatically checks the environment (installing Python packages and speech models quietly on first run), verifies the shipped desktop binary, and opens Jarvis right away. If the binary is missing, it asks whether to rebuild via **BUILD.cmd**.
+3. Configure credentials/endpoints in **Settings → Integrations**, then select a model in **Models & Providers** (no console API key prompt blocks startup).
+4. Configure speech separately in **Speech & Voice**. The camera is optional and off by default.
+5. Run **BUILD.cmd** whenever you want to rebuild the desktop binary from source (`BUILD.cmd --check` for compile-only).
 
 The installer checks Python dependencies and WebView2. Runtime and model downloads require a connection; configured local models can run without a hosted model API. Rust and Node build tools are for development, not normal portable startup. The manifest-selected EXE and Python services are both part of the application.
 

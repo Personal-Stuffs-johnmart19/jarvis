@@ -1,17 +1,18 @@
-#Requires -Version 7.0
+﻿#Requires -Version 7.0
 param([switch]$CheckOnly)
 $ErrorActionPreference = 'Stop'
-. (Join-Path $PSScriptRoot 'tools/hidden_console.ps1')
+$repoRoot = Split-Path -Parent $PSScriptRoot
+. (Join-Path $PSScriptRoot 'hidden_console.ps1')
 if ($IsWindows -and -not (Test-JarvisHiddenConsole)) {
     $switches = @($PSBoundParameters.Keys | Where-Object { [bool]$PSBoundParameters[$_] } | ForEach-Object { '-' + $_ })
-    exit (Invoke-JarvisHiddenScript -ScriptPath $PSCommandPath -Arguments $switches -WorkingDirectory $PSScriptRoot)
+    exit (Invoke-JarvisHiddenScript -ScriptPath $PSCommandPath -Arguments $switches -WorkingDirectory $repoRoot)
 }
-Set-Location -LiteralPath $PSScriptRoot
-. (Join-Path $PSScriptRoot 'tools/use_node.ps1')
-$localCargo = Join-Path $PSScriptRoot '.cache/desktop-toolchain/cargo'
+Set-Location -LiteralPath $repoRoot
+. (Join-Path $PSScriptRoot 'use_node.ps1')
+$localCargo = Join-Path $repoRoot '.cache/desktop-toolchain/cargo'
 if (Test-Path (Join-Path $localCargo 'bin/cargo.exe')) {
     $env:CARGO_HOME = $localCargo
-    $env:RUSTUP_HOME = Join-Path $PSScriptRoot '.cache/desktop-toolchain/rustup'
+    $env:RUSTUP_HOME = Join-Path $repoRoot '.cache/desktop-toolchain/rustup'
     $env:PATH = (Join-Path $localCargo 'bin') + ';' + $env:PATH
 }
 if (-not (Get-Command cargo -ErrorAction SilentlyContinue)) { throw 'Для сборки установите Rust MSVC и Visual Studio C++ Build Tools. Обычный запуск START.cmd их не требует.' }
@@ -33,7 +34,7 @@ try {
     else { cargo build --release --manifest-path src-tauri/Cargo.toml --locked }
     if ($LASTEXITCODE -ne 0) { throw 'Ошибка Rust' }
     if (-not $CheckOnly) {
-        $destination = Join-Path $PSScriptRoot 'desktop-bin'
+        $destination = Join-Path $repoRoot 'desktop-bin'
         New-Item -ItemType Directory -Path $destination -Force | Out-Null
         # Версионное имя позволяет обновиться, не закрывая работающий Jarvis.
         $source = 'src-tauri/target/release/jarvis-desktop.exe'
@@ -53,5 +54,9 @@ try {
             Remove-Item -LiteralPath $backup
         }
         else { [System.IO.File]::Move($pending, $manifest) }
+        # Retire obsolete root jarvis-desktop-*.exe binaries while preserving desktop-bin/companions/.
+        Get-ChildItem -LiteralPath $destination -File -Filter 'jarvis-desktop-*.exe' |
+            Where-Object { $_.Name -ne $filename } |
+            ForEach-Object { Remove-Item -LiteralPath $_.FullName -Force -ErrorAction SilentlyContinue }
     }
 } finally { Pop-Location }

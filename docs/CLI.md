@@ -7,15 +7,15 @@ Telegram uses its configured environment/credential settings. Use the console ro
 ## Commands
 
 ```powershell
-./start_local.ps1 --text
-./start_local.ps1 --voice
-./start_local.ps1 --doctor
-./start_local.ps1 --capabilities
-./start_local.ps1 --voices
-./start_local.ps1 --devices
-./start_local.ps1 --microphone 1
-./start_local.ps1 --set-key
-./start_local.ps1 --transcribe 'D:/audio/command.wav'
+./tools/start_local.ps1 --text
+./tools/start_local.ps1 --voice
+./tools/start_local.ps1 --doctor
+./tools/start_local.ps1 --capabilities
+./tools/start_local.ps1 --voices
+./tools/start_local.ps1 --devices
+./tools/start_local.ps1 --microphone 1
+./tools/start_local.ps1 --set-key
+./tools/start_local.ps1 --transcribe 'D:/audio/command.wav'
 ```
 
 `--voice` records after Enter; the desktop microphone mode listens automatically when enabled. `--transcribe` only recognizes a file. `--wav-command` also executes the recognized command and therefore is not a passive test. `--command` performs one action; `--window-title` selects an explicit window target. `--hold` keeps the one-command process/session alive until interrupted. `/exit` ends the interactive chat.

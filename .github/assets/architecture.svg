@@ -39,8 +39,8 @@
     <g transform="translate(30 82)">
       <rect width="192" height="72" rx="9" fill="#152440" stroke="#2b4166"/>
       <text x="14" y="24" fill="#e9efff" font-size="13" font-weight="700">Entrypoints</text>
-      <text x="14" y="44" fill="#cbd8f0" font-size="11" font-family="Consolas, Menlo, monospace">INSTALL.cmd</text>
-      <text x="14" y="60" fill="#cbd8f0" font-size="11" font-family="Consolas, Menlo, monospace">START.cmd</text>
+      <text x="14" y="44" fill="#cbd8f0" font-size="11" font-family="Consolas, Menlo, monospace">START.cmd</text>
+      <text x="14" y="60" fill="#cbd8f0" font-size="11" font-family="Consolas, Menlo, monospace">BUILD.cmd</text>
     </g>
     <g transform="translate(30 168)">
       <rect width="192" height="118" rx="9" fill="#152440" stroke="#2b4166"/>

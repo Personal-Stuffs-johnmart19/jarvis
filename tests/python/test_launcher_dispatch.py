@@ -26,8 +26,14 @@ def runtime_template(tmp_path_factory):
 def launcher_root(tmp_path, runtime_template):
     root = tmp_path / "Jarvis path & spaces!"
     root.mkdir()
-    for name in ("START.cmd", "INSTALL.cmd"):
+    for name in ("START.cmd", "BUILD.cmd"):
         shutil.copyfile(ROOT / name, root / name)
+    (root / "desktop-bin").mkdir()
+    (root / "desktop-bin/jarvis-desktop-fixture.exe").write_bytes(b"fixture")
+    (root / "desktop-bin/manifest.json").write_text(
+        json.dumps({"file": "jarvis-desktop-fixture.exe", "sha256": "0" * 64}),
+        encoding="utf-8",
+    )
     (root / "launch_local.py").write_text('''import ctypes,json,os,sys
 from pathlib import Path
 u=ctypes.windll.user32;k=ctypes.windll.kernel32
@@ -36,11 +42,13 @@ handle=k.GetConsoleWindow()
 data={"argv":sys.argv[1:],"cwd":str(Path.cwd()),"exe":sys.executable,"visible_console":bool(handle and u.IsWindowVisible(ctypes.c_void_p(handle)))}
 Path(__file__).with_name("dispatch.json").write_text(json.dumps(data),encoding="utf-8")
 ''', encoding="utf-8")
-    (root / "setup_local.ps1").write_text((ROOT / "setup_local.ps1").read_text().split("$OutputEncoding", 1)[0] + '''@{Python=$Python;NonInteractive=[bool]$NonInteractive;Launch=[bool]$Launch;cwd=(Get-Location).Path}|ConvertTo-Json|Set-Content -Encoding UTF8 -LiteralPath (Join-Path $PSScriptRoot 'setup.json')
+    (root / "tools").mkdir()
+    (root / "tools/setup_local.ps1").write_text((ROOT / "tools/setup_local.ps1").read_text().split("$OutputEncoding", 1)[0] + '''$repoRoot = Split-Path -Parent $PSScriptRoot
+@{Python=$Python;NonInteractive=[bool]$NonInteractive;Launch=[bool]$Launch;cwd=(Get-Location).Path}|ConvertTo-Json|Set-Content -Encoding UTF8 -LiteralPath (Join-Path $repoRoot 'setup.json')
 if ($env:JARVIS_FIXTURE_SETUP_FAIL -eq '1') {Write-Output 'Owned setup failure';exit 7}
-Copy-Item -LiteralPath $env:JARVIS_FIXTURE_RUNTIME -Destination (Join-Path $PSScriptRoot '.venv') -Recurse
-New-Item -ItemType Directory -Force -Path (Join-Path $PSScriptRoot 'data')|Out-Null
-Set-Content -Encoding ASCII -LiteralPath (Join-Path $PSScriptRoot 'data/setup-complete.txt') -Value 'unified-v4'
+Copy-Item -LiteralPath $env:JARVIS_FIXTURE_RUNTIME -Destination (Join-Path $repoRoot '.venv') -Recurse
+New-Item -ItemType Directory -Force -Path (Join-Path $repoRoot 'data')|Out-Null
+Set-Content -Encoding ASCII -LiteralPath (Join-Path $repoRoot 'data/setup-complete.txt') -Value 'unified-v4'
 ''', encoding="ascii")
     return root, runtime_template
 
@@ -88,30 +96,29 @@ def test_start_preserves_runtime_and_quoted_arguments_after_cold_setup(launcher_
         assert Path(setup["cwd"]) == root
 
 
-def test_install_forwards_setup_options_with_spaces(launcher_root):
+def test_setup_flag_forwards_setup_options_with_spaces(launcher_root):
     root, template = launcher_root
     python = "C:/Owned Runtime/python.exe"
-    result = run_batch(root, "INSTALL.cmd", ["-Python", python, "-NonInteractive"],
+    result = run_batch(root, "START.cmd", ["--setup", "-Python", python, "-NonInteractive"],
                        environment={"JARVIS_FIXTURE_RUNTIME": str(template)})
     assert result.returncode == 0, result.stdout + result.stderr
     setup = read_event(root / "setup.json")
     assert setup["Python"] == python
-    assert setup["Launch"] is True and setup["NonInteractive"] is True
+    assert setup["NonInteractive"] is True
     assert Path(setup["cwd"]) == root
 
 
-@pytest.mark.parametrize("name,feedback", [("START.cmd", "Could not prepare Jarvis"), ("INSTALL.cmd", "Installation did not complete")])
-def test_setup_failure_is_reported_without_launching(launcher_root, name, feedback):
+def test_setup_failure_is_reported_without_launching(launcher_root):
     root, template = launcher_root
-    result = run_batch(root, name, environment={"JARVIS_FIXTURE_RUNTIME": str(template), "JARVIS_FIXTURE_SETUP_FAIL": "1"})
+    result = run_batch(root, "START.cmd", environment={"JARVIS_FIXTURE_RUNTIME": str(template), "JARVIS_FIXTURE_SETUP_FAIL": "1"})
     assert result.returncode == 1
-    assert "Owned setup failure" in result.stdout and feedback in result.stdout
+    assert "Owned setup failure" in result.stdout and "Could not prepare Jarvis" in result.stdout
     assert not (root / "dispatch.json").exists()
 
 
-def test_install_rejects_runtime_arguments_before_setup(launcher_root):
+def test_setup_flag_rejects_runtime_arguments_before_setup(launcher_root):
     root, template = launcher_root
-    result = run_batch(root, "INSTALL.cmd", ["--model", "gemini-3.5-flash-lite"], environment={"JARVIS_FIXTURE_RUNTIME": str(template)})
+    result = run_batch(root, "START.cmd", ["--setup", "--model", "gemini-3.5-flash-lite"], environment={"JARVIS_FIXTURE_RUNTIME": str(template)})
     assert result.returncode == 1
     assert "Use START.cmd for runtime options" in result.stdout + result.stderr
     assert not (root / "setup.json").exists()

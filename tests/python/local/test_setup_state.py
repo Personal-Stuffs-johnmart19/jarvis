@@ -13,7 +13,8 @@ class SetupStateTests(unittest.TestCase):
         self.root = Path(temporary.name)
         (self.root / "requirements").mkdir()
         (self.root / "requirements/full.lock.txt").write_text("sample-package==1.0\n")
-        (self.root / "setup_local.ps1").write_text("# fixture")
+        (self.root / "tools").mkdir()
+        (self.root / "tools/setup_local.ps1").write_text("# fixture")
         (self.root / "model.bin").write_bytes(b"model")
         (self.root / "site/sample.dist-info").mkdir(parents=True)
         (self.root / "site/sample.dist-info/METADATA").write_text("Version: 1.0")
@@ -141,7 +142,7 @@ class SetupStateTests(unittest.TestCase):
         (self.root / "data").mkdir()
         (self.root / "data/setup-complete.txt").write_text("unified-v4")
         setup_state.record(self.root)
-        (self.root / "setup_local.ps1").write_text("# updated ASCII launcher")
+        (self.root / "tools/setup_local.ps1").write_text("# updated ASCII launcher")
         self.assertFalse(setup_state.is_ready(self.root))
         with patch.object(setup_state.metadata, "version", return_value="1.0"), \
                 patch.object(setup_state, "record", wraps=setup_state.record) as record, \
@@ -156,7 +157,7 @@ class SetupStateTests(unittest.TestCase):
         marker = self.root / "data/setup-complete.txt"
         marker.write_text("unified-v4")
         setup_state.record(self.root)
-        (self.root / "setup_local.ps1").write_text("# updated ASCII launcher")
+        (self.root / "tools/setup_local.ps1").write_text("# updated ASCII launcher")
         for failure in ("missing_package", "wrong_pin", "missing_model", "wrong_marker"):
             with self.subTest(failure=failure):
                 version = setup_state.metadata.PackageNotFoundError("sample-package") if failure == "missing_package" else "2.0" if failure == "wrong_pin" else "1.0"

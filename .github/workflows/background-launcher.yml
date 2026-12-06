@@ -1,10 +1,10 @@
 name: Background launcher
 on:
   pull_request:
-    paths: ['tools/start_background.ps1', 'tools/hidden_console.ps1', 'build_desktop.ps1', 'tools/checks/agent.ps1', 'tests/desktop/check_background_launcher.py', 'tools/checks/background.ps1', '.github/workflows/background-launcher.yml']
+    paths: ['tools/start_background.ps1', 'tools/hidden_console.ps1', 'tools/build_desktop.ps1', 'tools/checks/agent.ps1', 'tests/desktop/check_background_launcher.py', 'tools/checks/background.ps1', '.github/workflows/background-launcher.yml']
   push:
     branches: [main]
-    paths: ['tools/start_background.ps1', 'tools/hidden_console.ps1', 'build_desktop.ps1', 'tools/checks/agent.ps1', 'tests/desktop/check_background_launcher.py', 'tools/checks/background.ps1', '.github/workflows/background-launcher.yml']
+    paths: ['tools/start_background.ps1', 'tools/hidden_console.ps1', 'tools/build_desktop.ps1', 'tools/checks/agent.ps1', 'tests/desktop/check_background_launcher.py', 'tools/checks/background.ps1', '.github/workflows/background-launcher.yml']
 permissions:
   contents: read
 jobs:
