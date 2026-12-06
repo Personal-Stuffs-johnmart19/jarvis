@@ -17,7 +17,7 @@ updates:
         exclude-patterns: ['ai', '@ai-sdk/*']
         update-types: [minor, patch]
   - package-ecosystem: pip
-    directory: /
+    directory: /tools/requirements
     schedule:
       interval: weekly
     cooldown:

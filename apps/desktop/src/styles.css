@@ -87,7 +87,7 @@ select:focus-visible {
   gap: 14px;
   background:
     linear-gradient(110deg, #0d173b66, #171a3c11),
-    url("../../../assets/jarvis-glass.png") center/cover fixed;
+    url("./assets/jarvis-glass.png") center/cover fixed;
 }
 .topbar {
   grid-column: 1/-1;
@@ -899,7 +899,7 @@ kbd {
 [data-theme="light"] .shell {
   background-image:
     linear-gradient(110deg, #deeaff9c, #cbd9ff77),
-    url("../../../assets/jarvis-glass.png");
+    url("./assets/jarvis-glass.png");
 }
 [data-theme="light"] .suggestions button {
   background: #eef5ff99;

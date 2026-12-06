@@ -39,6 +39,7 @@ try {
     }
 
     $venvPython = Join-Path $repoRoot '.venv/Scripts/python.exe'
+    $env:PYTHONPATH = (Join-Path $repoRoot 'backend') + $(if ($env:PYTHONPATH) { ';' + $env:PYTHONPATH } else { '' })
     if (-not (Test-Python312 $venvPython)) {
         $candidates = @()
         if ($Python) {
@@ -83,8 +84,9 @@ try {
     }
 
     Write-Host '[2/5] Checking pinned Python packages...'
+    Set-Content -Encoding utf8 -LiteralPath (Join-Path $repoRoot '.venv/Lib/site-packages/jarvis_backend.pth') -Value (Join-Path $repoRoot 'backend')
     Invoke-QuietStep '.cache/pip-install.log' 'Package installation failed. Check the network connection.' {
-        & $venvPython -m pip install --disable-pip-version-check --quiet -r requirements/full.lock.txt
+        & $venvPython -m pip install --disable-pip-version-check --quiet -r tools/requirements/full.lock.txt
     }
     Invoke-QuietStep '.cache/pip-check.log' 'Package compatibility checks failed.' {
         & $venvPython -m pip check

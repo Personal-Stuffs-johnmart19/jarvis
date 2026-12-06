@@ -1,5 +1,5 @@
-import backendEn from "../../../local_mode/locales/en.json" with { type: "json" };
-import backendRu from "../../../local_mode/locales/ru.json" with { type: "json" };
+import backendEn from "../../../backend/local_mode/locales/en.json" with { type: "json" };
+import backendRu from "../../../backend/local_mode/locales/ru.json" with { type: "json" };
 import enPlurals from "./locales/en.plurals.json" with { type: "json" };
 import ruPlurals from "./locales/ru.plurals.json" with { type: "json" };
 import en from "./locales/en.json" with { type: "json" };

@@ -4,6 +4,7 @@ chcp 65001 >nul
 pushd "%~dp0"
 if errorlevel 1 exit /b 1
 
+set "PYTHONPATH=%~dp0backend;%PYTHONPATH%"
 if /i "%~1"=="--setup" goto force_setup
 if /i "%~1"=="--repair" goto force_setup
 if /i "%~1"=="--cli" goto run_cli

@@ -11,9 +11,8 @@ class SetupStateTests(unittest.TestCase):
         temporary = tempfile.TemporaryDirectory()
         self.addCleanup(temporary.cleanup)
         self.root = Path(temporary.name)
-        (self.root / "requirements").mkdir()
-        (self.root / "requirements/full.lock.txt").write_text("sample-package==1.0\n")
-        (self.root / "tools").mkdir()
+        (self.root / "tools/requirements").mkdir(parents=True)
+        (self.root / "tools/requirements/full.lock.txt").write_text("sample-package==1.0\n")
         (self.root / "tools/setup_local.ps1").write_text("# fixture")
         (self.root / "model.bin").write_bytes(b"model")
         (self.root / "site/sample.dist-info").mkdir(parents=True)
@@ -33,7 +32,7 @@ class SetupStateTests(unittest.TestCase):
 
     def test_changed_lock_is_repaired_and_requires_fresh_process(self):
         setup_state.record(self.root)
-        (self.root / "requirements/full.lock.txt").write_text("sample-package==2.0")
+        (self.root / "tools/requirements/full.lock.txt").write_text("sample-package==2.0")
         with patch.object(setup_state, "_run_repair", side_effect=lambda root: setup_state.record(root)) as repair:
             self.assertTrue(setup_state.check_environment(self.root))
             repair.assert_called_once_with(self.root)

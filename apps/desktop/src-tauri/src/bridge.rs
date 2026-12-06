@@ -107,9 +107,9 @@ mod root_tests {
 
     fn installation(parent: &Path, name: &str) -> PathBuf {
         let root = parent.join(name);
-        std::fs::create_dir_all(root.join("local_mode")).unwrap();
+        std::fs::create_dir_all(root.join("backend/local_mode")).unwrap();
         std::fs::create_dir_all(root.join(".venv/Scripts")).unwrap();
-        std::fs::write(root.join("local_mode/desktop_host.py"), "").unwrap();
+        std::fs::write(root.join("backend/local_mode/desktop_host.py"), "").unwrap();
         std::fs::write(root.join(".venv/Scripts/python.exe"), "").unwrap();
         root
     }
@@ -152,7 +152,7 @@ mod root_tests {
         let temp = tempfile::tempdir().unwrap();
         let first = installation(temp.path(), "first");
         let second = installation(temp.path(), "second");
-        let chosen = discover_repository(Some(first.join("local_mode/..")), Some(second.clone()), Some(second.clone())).unwrap();
+        let chosen = discover_repository(Some(first.join("backend/local_mode/../..")), Some(second.clone()), Some(second.clone())).unwrap();
         assert_eq!(chosen, first.canonicalize().unwrap());
         let slot = OnceLock::new();
         assert_eq!(pin_repository(&slot, chosen.clone()), chosen);
@@ -197,7 +197,7 @@ mod root_tests {
 
 fn validated_root(path: &Path) -> Option<PathBuf> {
     let root = path.canonicalize().ok()?;
-    (root.join("local_mode/desktop_host.py").is_file()
+    (root.join("backend/local_mode/desktop_host.py").is_file()
         && root.join(".venv/Scripts/python.exe").is_file())
         .then_some(root)
 }
@@ -297,12 +297,21 @@ impl Bridge {
             .open(path)
             .map_err(|e| e.to_string())?;
         let mut command = Command::new(root.join(".venv/Scripts/python.exe"));
+        let backend_dir = root.join("backend");
+        let pythonpath = match std::env::var_os("PYTHONPATH") {
+            Some(existing) if !existing.is_empty() => {
+                std::env::join_paths([backend_dir.as_os_str(), existing.as_os_str()])
+                    .unwrap_or_else(|_| backend_dir.as_os_str().to_os_string())
+            }
+            _ => backend_dir.as_os_str().to_os_string(),
+        };
         command
             .args(["-u", "-X", "utf8", "-m", "local_mode.desktop_host"])
             .current_dir(&root)
             .stdin(Stdio::piped())
             .stdout(Stdio::piped())
             .stderr(Stdio::from(log))
+            .env("PYTHONPATH", pythonpath)
             .env("PYTHONIOENCODING", "utf-8");
         #[cfg(windows)]
         {

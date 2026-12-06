@@ -7,7 +7,7 @@ import subprocess
 
 import pytest
 
-from integrations import package_companions as packager
+from tools.integrations import package_companions as packager
 
 
 @pytest.fixture
@@ -19,7 +19,7 @@ def cli_package(tmp_path, monkeypatch):
         target = tmp_path / "desktop-bin/companions" / relative
         target.parent.mkdir(parents=True, exist_ok=True)
         target.write_bytes(contents)
-    manifest = tmp_path / "integrations/companions.json"
+    manifest = tmp_path / "tools/integrations/companions.json"
     manifest.parent.mkdir(parents=True)
     catalog = {"schema": 1, "platform": "windows-x86_64", "components": {"terax": {
         "name": "Jarvis terminal CLI", "revision": "b" * 40,
@@ -32,7 +32,7 @@ def cli_package(tmp_path, monkeypatch):
     provenance = tmp_path / "apps/desktop/workbench/SOURCE.json"
     provenance.parent.mkdir(parents=True)
     provenance.write_text(json.dumps({"revision": "c" * 40}), encoding="utf-8")
-    license_path = tmp_path / "third_party/terax/LICENSE"
+    license_path = tmp_path / "docs/third_party/terax/LICENSE"
     license_path.parent.mkdir(parents=True)
     license_path.write_bytes(b"Apache License\nUpstream copyright\n")
     return tmp_path, manifest, catalog, prefix, embedded, license_path
@@ -59,7 +59,7 @@ def test_cli_only_publication_has_exact_hash_paths_license_and_revision(cli_pack
     for relative, data in expected.items():
         assert (root / "desktop-bin/companions" / relative).read_bytes() == data
     for relative, data in before.items():
-        if relative != "integrations/companions.json":
+        if relative != "tools/integrations/companions.json":
             assert (root / relative).read_bytes() == data
     assert (root / "desktop-bin/companions" / old_prefix / "terax-cli.exe").exists()
     assert not list(root.rglob("*.pending*"))
@@ -76,7 +76,7 @@ def test_hostile_previous_manifest_paths_are_never_followed(cli_package, relativ
     before = snapshot(root)
     packager.package()
     for path, contents in before.items():
-        if path != "integrations/companions.json":
+        if path != "tools/integrations/companions.json":
             assert (root / path).read_bytes() == contents
     new = json.loads(manifest.read_text())["components"]["terax"]
     assert len(new["files"]) == 2

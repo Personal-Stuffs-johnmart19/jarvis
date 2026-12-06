@@ -31,7 +31,7 @@ $tests = @(Get-ChildItem -LiteralPath (Join-Path $taskRoot 'tests/agent') -Filte
 if ($tests.Count -eq 0) { throw 'No agent regression tests found in tests/agent' }
 Check-Stage 'agent-unit' { & $nodePath --test @tests }
 Check-Stage 'typescript' { & $nodePath "$taskRoot/apps/desktop/node_modules/typescript/bin/tsc" --noEmit -p "$taskRoot/apps/desktop/tsconfig.json" }
-$env:PYTHONPATH = "$taskRoot/.venv/Lib/site-packages;$taskRoot"
+$env:PYTHONPATH = "$taskRoot/backend;$taskRoot/.venv/Lib/site-packages;$taskRoot"
 $env:JARVIS_QA_ALLOW_CLOUD = '0'
 $qaPython = Join-Path $taskRoot '.cache/qa-tools/Scripts/python.exe'
 if ($FullPython) { Check-Stage 'python' { & $qaPython -X utf8 -m pytest -q } }

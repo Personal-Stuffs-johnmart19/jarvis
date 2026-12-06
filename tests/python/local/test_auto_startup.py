@@ -42,9 +42,8 @@ class AutoStartupTests(unittest.TestCase):
     def test_two_processes_only_repair_once(self):
         with tempfile.TemporaryDirectory() as folder:
             root = Path(folder)
-            (root / "requirements").mkdir()
-            (root / "requirements/full.lock.txt").write_text("fixture==1")
-            (root / "tools").mkdir()
+            (root / "tools/requirements").mkdir(parents=True)
+            (root / "tools/requirements/full.lock.txt").write_text("fixture==1")
             (root / "tools/setup_local.ps1").write_text("# fixture")
             (root / "model.bin").write_bytes(b"model")
             child = root / "check.py"

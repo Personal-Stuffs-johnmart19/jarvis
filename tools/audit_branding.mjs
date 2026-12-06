@@ -27,7 +27,7 @@ export function scanBranding(root) {
   }
   walk('apps/desktop/src');
   walk('apps/desktop/workbench/src');
-  const manifest = 'integrations/companions.json';
+  const manifest = 'tools/integrations/companions.json';
   check(manifest, Object.values(JSON.parse(fs.readFileSync(path.join(root, manifest), 'utf8')).components).map(item => item.name));
   return findings;
 }

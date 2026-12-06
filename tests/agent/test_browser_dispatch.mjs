@@ -73,7 +73,7 @@ test('per-run browser projections fit small allocations without changing approva
 });
 
 test('advanced browser operations keep the full canonical schema instead of the compact direct subset', async () => {
-  const items=JSON.parse(readFileSync(new URL('../../local_mode/tool_declarations.json',import.meta.url),'utf8'));
+  const items=JSON.parse(readFileSync(new URL('../../backend/local_mode/tool_declarations.json',import.meta.url),'utf8'));
   globalThis.__browserDispatchInvoke=async () => ({items,next_cursor:null});
   const {buildJarvisTools}=await import('../../apps/desktop/workbench/src/modules/ai/tools/jarvis.ts');
   try {
@@ -84,7 +84,7 @@ test('advanced browser operations keep the full canonical schema instead of the 
 });
 
 test('music intent is advertised and dispatched through the canonical browser gateway with optional query', async () => {
-  const items=JSON.parse(readFileSync(new URL('../../local_mode/tool_declarations.json',import.meta.url),'utf8'));
+  const items=JSON.parse(readFileSync(new URL('../../backend/local_mode/tool_declarations.json',import.meta.url),'utf8'));
   const descriptor=items.find(item=>item.name==='browser_control');
   assert.match(descriptor.description,/music_play.*default music/);
   assert.match(descriptor.parameters.properties.action.description,/music_play/);

@@ -23,7 +23,7 @@ test('active Vulkan chat and embedding options describe required GPU without pro
 });
 
 test('both catalog pairs retain explicit GPU/no-CPU wording for the active labels', () => {
-  for (const base of ['../../local_mode/locales/', '../../apps/desktop/src/locales/']) {
+  for (const base of ['../../backend/local_mode/locales/', '../../apps/desktop/src/locales/']) {
     const en = JSON.parse(read(base + 'en.json'));
     const ru = JSON.parse(read(base + 'ru.json'));
     for (const [english, russian] of labels) {

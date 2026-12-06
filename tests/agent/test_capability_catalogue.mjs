@@ -43,7 +43,7 @@ test("catalogue deduplicates snapshots, ranks names first and sends schemas only
 });
 
 test("browser, YouTube and music discovery expose the real browser handler and full exact schema", () => {
-  const declarations = JSON.parse(readFileSync(new URL("../../local_mode/tool_declarations.json", import.meta.url), "utf8"));
+  const declarations = JSON.parse(readFileSync(new URL("../../backend/local_mode/tool_declarations.json", import.meta.url), "utf8"));
   const capabilities = declarations.map(item => ({...item, category:"tools", executor:"python", approval:"dynamic", available:true}));
   for (const query of ["browser", "YouTube", "music", "browser_control"]) {
     const page = cataloguePage(capabilities, [], {query, category:"", cursor:0, limit:8});

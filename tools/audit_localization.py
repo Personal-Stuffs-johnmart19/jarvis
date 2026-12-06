@@ -8,7 +8,7 @@ LINGUISTIC = {"speech_numbers.py", "speech_pronunciation.py", "speech_text.py", 
 
 def scan(root: Path) -> dict:
     files = []
-    for directory in ("local_mode", "actions", "vision", "agent", "memory"):
+    for directory in ("backend/local_mode", "backend/actions", "backend/vision", "backend/agent", "backend/memory"):
         for path in sorted((root / directory).rglob("*.py")):
             tree = ast.parse(path.read_text(encoding="utf-8-sig"))
             docstrings = {id(node.body[0].value) for node in ast.walk(tree)

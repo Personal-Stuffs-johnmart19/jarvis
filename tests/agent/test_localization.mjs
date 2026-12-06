@@ -2,8 +2,8 @@ import test from "node:test";
 import assert from "node:assert/strict";
 import en from "../../apps/desktop/src/locales/en.json" with { type: "json" };
 import ru from "../../apps/desktop/src/locales/ru.json" with { type: "json" };
-import backendEn from "../../local_mode/locales/en.json" with { type: "json" };
-import backendRu from "../../local_mode/locales/ru.json" with { type: "json" };
+import backendEn from "../../backend/local_mode/locales/en.json" with { type: "json" };
+import backendRu from "../../backend/local_mode/locales/ru.json" with { type: "json" };
 import { translate, getLocale, setLocale, t, localeKey } from "../../apps/desktop/src/localization.ts";
 
 test("locale catalogs preserve English sources, key parity and interpolation", () => {

@@ -1,10 +1,10 @@
 name: Source quality
 on:
   pull_request:
-    paths: ['apps/desktop/**', 'local_mode/**', 'benchmarks/**', 'tests/**', 'tools/**', '.node-version', '.gitignore', '.semgrepignore', '.codacy/**', '.codacy.yaml', '.github/workflows/source-quality.yml']
+    paths: ['apps/desktop/**', 'backend/**', 'tests/**', 'tools/**', '.node-version', '.gitignore', '.semgrepignore', '.codacy/**', '.codacy.yaml', '.github/workflows/source-quality.yml']
   push:
     branches: [main]
-    paths: ['apps/desktop/**', 'local_mode/**', 'benchmarks/**', 'tests/**', 'tools/**', '.node-version', '.gitignore', '.semgrepignore', '.codacy/**', '.codacy.yaml', '.github/workflows/source-quality.yml']
+    paths: ['apps/desktop/**', 'backend/**', 'tests/**', 'tools/**', '.node-version', '.gitignore', '.semgrepignore', '.codacy/**', '.codacy.yaml', '.github/workflows/source-quality.yml']
   workflow_dispatch:
 permissions:
   contents: read

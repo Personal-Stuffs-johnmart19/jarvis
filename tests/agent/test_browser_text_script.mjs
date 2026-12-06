@@ -2,7 +2,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import vm from 'node:vm';
-const source = readFileSync(new URL('../../local_mode/chrome_mcp.py', import.meta.url), 'utf8');
+const source = readFileSync(new URL('../../backend/local_mode/chrome_mcp.py', import.meta.url), 'utf8');
 const script = JSON.parse(source.match(/^PAGE_TEXT_SCRIPT = (".*")$/m)[1]);
 for (const locale of ['en', 'ru']) {
   test(`fixed text extraction executes only rendered-text access for ${locale}`, () => {
