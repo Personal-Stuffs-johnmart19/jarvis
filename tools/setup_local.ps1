@@ -183,7 +183,7 @@ try {
         & $venvPython -X utf8 -c "from local_mode.credentials import load_key; load_key()"
     }
     Invoke-QuietStep '.cache/setup-doctor.log' 'Environment checks failed.' {
-        & $venvPython -X utf8 start_local.py --doctor
+        & $venvPython -X utf8 -m local_mode.cli --doctor
     }
     Invoke-QuietStep '.cache/setup-state.log' 'Could not save the environment verification result.' {
         & $venvPython -X utf8 -c 'from local_mode.setup_state import record; record()'
@@ -196,7 +196,7 @@ try {
             $shell = New-Object -ComObject WScript.Shell
             $shortcut = $shell.CreateShortcut((Join-Path $desktopFolder 'Jarvis.lnk'))
             $shortcut.TargetPath = Join-Path $repoRoot '.venv/Scripts/pythonw.exe'
-            $shortcut.Arguments = '-X utf8 "' + (Join-Path $repoRoot 'launch_local.py') + '"'
+            $shortcut.Arguments = '-X utf8 -m local_mode.launch'
             $shortcut.WorkingDirectory = $repoRoot
             $shortcut.Description = 'Jarvis voice assistant and Gemini'
             $shortcut.IconLocation = $env:SystemRoot + '\System32\shell32.dll,44'
@@ -206,6 +206,6 @@ try {
     Write-Host 'READY. Run START.cmd to launch Jarvis.'
     if ($Launch) {
         $pythonw = Join-Path $repoRoot '.venv/Scripts/pythonw.exe'
-        Start-Process -FilePath $pythonw -ArgumentList @('-X','utf8','launch_local.py') -WorkingDirectory $repoRoot -WindowStyle Hidden
+        Start-Process -FilePath $pythonw -ArgumentList @('-X','utf8','-m','local_mode.launch') -WorkingDirectory $repoRoot -WindowStyle Hidden
     }
 } finally { Pop-Location }

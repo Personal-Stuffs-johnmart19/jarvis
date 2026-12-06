@@ -658,7 +658,7 @@ def file_controller(
     player=None,
     session_memory=None
 ) -> dict:
-    from safety import canonical_action
+    from local_mode.safety import canonical_action
     action = canonical_action("file_controller", parameters)
     path    = (parameters or {}).get("path", "desktop")
     name    = (parameters or {}).get("name", "")

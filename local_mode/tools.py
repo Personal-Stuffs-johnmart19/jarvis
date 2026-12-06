@@ -116,7 +116,7 @@ def _protected_paths(project: Path) -> tuple[frozenset[Path], Path]:
         item.resolve()
         for item in (
             *(project / "config" / filename for filename in (
-                "bootstrap-key.json", "api_keys.json", "google_token.json",
+                "bootstrap-key.json", "local_mode.api_keys.json", "google_token.json",
                 "bridge_token.txt", "bridge_token.json", "smart_home.json",
             )),
             project / ".env",
@@ -135,7 +135,7 @@ def _credential_path(path):
     check_readable(path)
     return (any(part.casefold() in {".ssh", ".aws", ".gnupg", ".codex"} for part in path.parts)
             or path.name.casefold().startswith(".env")
-            or path.name.casefold() in {"api_keys.json", "google_token.json", "bootstrap-key.json", "smart_home.json"})
+            or path.name.casefold() in {"local_mode.api_keys.json", "google_token.json", "bootstrap-key.json", "smart_home.json"})
 
 
 def validate_paths(args):
@@ -191,7 +191,7 @@ class ToolRegistry:
             raise ValueError("No video URLs were provided. Find observed YouTube video links before adding to the queue. The queue was not changed.")
 
     def risky(self, name: str, args: dict[str, Any]) -> bool:
-        from safety import classify, Risk
+        from local_mode.safety import classify, Risk
         if name == "game_updater":
             from actions.game_updater import steam_ready_result
             if steam_ready_result(args):
@@ -218,7 +218,7 @@ class ToolRegistry:
             # Самое опасное — позволить модели самой прислать confirm=true.
             # Поэтому pending хранится приложением, а таких полей в схеме нет.
             self.pending = (self.source, name, dict(args))
-            from safety import sanitize
+            from local_mode.safety import sanitize
             safe = sanitize(name, args)
             labels = {"task": "Task", "command": "Command", "action": "Action",
                       "path": "Path", "url": "URL", "visible": "Open terminal",
@@ -310,14 +310,14 @@ class ToolRegistry:
             from actions.smart_home import smart_home_control
             return smart_home_control(**args)
         if name == "api_add_key":
-            from api_keys import add_key
+            from local_mode.api_keys import add_key
             add_key(args["key"])
             return "Key updated using Windows DPAPI."
         if name == "google_auth_status":
-            import google_oauth
+            from local_mode import google_oauth
             return google_oauth.status()
         if name == "google_auth":
-            import google_oauth
+            from local_mode import google_oauth
             import threading
             if not google_oauth.is_configured():
                 return {"ok": False, "setup_required": "Google OAuth client_id/client_secret in config/api_keys.json"}

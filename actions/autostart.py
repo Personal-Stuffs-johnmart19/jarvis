@@ -17,14 +17,11 @@ def get_base_dir() -> Path:
 
 
 def _launch_command() -> str:
-    base   = get_base_dir()
-    main   = base / "launch_local.py"
     exe    = sys.executable
     pyw = Path(exe).with_name("pythonw.exe")
     if not pyw.exists():
         pyw = Path(exe)
-    cmd = f'"{pyw}" -u "{main}"'
-    return cmd
+    return f'"{pyw}" -X utf8 -m local_mode.launch'
 
 
 def _set_run(cmd: str) -> None:

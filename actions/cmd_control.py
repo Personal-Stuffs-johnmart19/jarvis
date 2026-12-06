@@ -11,11 +11,11 @@ def get_base_dir():
     return Path(__file__).resolve().parent.parent
 
 BASE_DIR        = get_base_dir()
-API_CONFIG_PATH = BASE_DIR / "config" / "api_keys.json"
+API_CONFIG_PATH = BASE_DIR / "config" / "local_mode.api_keys.json"
 
 
 def _get_api_key() -> str:
-    from api_keys import next_key
+    from local_mode.api_keys import next_key
     return next_key()
 
 

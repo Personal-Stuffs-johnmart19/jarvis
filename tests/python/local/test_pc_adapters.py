@@ -6,7 +6,7 @@ import pytest
 from local_mode.tools import ToolRegistry
 from local_mode.services import ServiceRegistry
 from local_mode.shared_agent import SharedAgent
-from safety import classify, Risk
+from local_mode.safety import classify, Risk
 from jsonschema import ValidationError
 
 
@@ -90,7 +90,7 @@ def test_schema_reaches_drag_and_bounds_wait():
 
 
 def test_power_confirmation_description_stays_text():
-    from safety import describe
+    from local_mode.safety import describe
     assert isinstance(describe("computer_settings", {"action": "reboot"}), str)
 
 

@@ -34,13 +34,15 @@ def launcher_root(tmp_path, runtime_template):
         json.dumps({"file": "jarvis-desktop-fixture.exe", "sha256": "0" * 64}),
         encoding="utf-8",
     )
-    (root / "launch_local.py").write_text('''import ctypes,json,os,sys
+    (root / "local_mode").mkdir()
+    (root / "local_mode/__init__.py").write_text("")
+    (root / "local_mode/launch.py").write_text('''import ctypes,json,os,sys
 from pathlib import Path
 u=ctypes.windll.user32;k=ctypes.windll.kernel32
 k.GetConsoleWindow.restype=ctypes.c_void_p
 handle=k.GetConsoleWindow()
 data={"argv":sys.argv[1:],"cwd":str(Path.cwd()),"exe":sys.executable,"visible_console":bool(handle and u.IsWindowVisible(ctypes.c_void_p(handle)))}
-Path(__file__).with_name("dispatch.json").write_text(json.dumps(data),encoding="utf-8")
+Path(__file__).resolve().parents[1].joinpath("dispatch.json").write_text(json.dumps(data),encoding="utf-8")
 ''', encoding="utf-8")
     (root / "tools").mkdir()
     (root / "tools/setup_local.ps1").write_text((ROOT / "tools/setup_local.ps1").read_text().split("$OutputEncoding", 1)[0] + '''$repoRoot = Split-Path -Parent $PSScriptRoot
@@ -130,9 +132,9 @@ def test_repaired_start_keeps_only_owned_hidden_application_helper(launcher_root
     shutil.copytree(template, root / ".venv")
     (root / "data").mkdir()
     (root / "data/setup-complete.txt").write_text("unified-v4\n", encoding="ascii")
-    shutil.copyfile(ROOT / "launch_local.py", root / "launch_local.py")
     package = root / "local_mode"
-    package.mkdir()
+    package.mkdir(exist_ok=True)
+    shutil.copyfile(ROOT / "local_mode/launch.py", package / "launch.py")
     (package / "__init__.py").write_text("")
     (package / "instance.py").write_text("def is_running(root): return False\n")
     (package / "setup_state.py").write_text('''import os
@@ -165,7 +167,7 @@ def main(args):
         event = read_event(root / "helper.json")
         import psutil
         child = psutil.Process(event["pid"])
-        assert str(root / "launch_local.py").casefold() in [x.casefold() for x in child.cmdline()]
+        assert "local_mode.launch" in child.cmdline()
         assert event["args"] == args and event["telegram_inherited"] is True
         assert Path(event["cwd"]) == root
         assert event["visible_console"] is False
@@ -186,7 +188,7 @@ def main(args):
             try:
                 child.wait(timeout=3)
             except psutil.TimeoutExpired:
-                assert str(root / "launch_local.py").casefold() in [x.casefold() for x in child.cmdline()]
+                assert "local_mode.launch" in child.cmdline()
                 child.terminate()
                 child.wait(timeout=3)
             except psutil.NoSuchProcess:

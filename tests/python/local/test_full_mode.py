@@ -178,7 +178,7 @@ class StorageAndAudioTests(unittest.TestCase):
 
     @patch("local_mode.assistant.WindowController")
     @patch("local_mode.assistant.YouTubePlayer")
-    @patch("api_keys.add_key")
+    @patch("local_mode.api_keys.add_key")
     def test_key_change_invalidates_existing_client(self, add_key, youtube, windows):
         bot = LocalAgent(Settings())
         client = bot.client = Mock()
@@ -258,7 +258,7 @@ class AccurateVoiceTests(unittest.TestCase):
         import av
         import io
         import numpy as np
-        import telegram_bot
+        from local_mode import telegram_bot
         output = io.BytesIO()
         with av.open(output, mode="w", format="ogg") as container:
             stream = container.add_stream("libopus", rate=48000)
@@ -279,7 +279,7 @@ class AccurateVoiceTests(unittest.TestCase):
     def test_autostart_routes_to_unified_launcher_without_phone_transport(self):
         from actions.autostart import _launch_command, autostart_action
         command = _launch_command()
-        self.assertIn("launch_local.py", command)
+        self.assertIn("local_mode.launch.py", command)
         self.assertNotIn("--remote", command)
         with patch("actions.autostart._set_run") as register:
             result = autostart_action({"action": "enable", "remote": True})

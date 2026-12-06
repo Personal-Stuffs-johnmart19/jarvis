@@ -15,9 +15,7 @@ on:
       - '*.cmd'
       - '*.bat'
       - 'tools/setup_local.ps1'
-      - 'start_*.ps1'
-      - 'launch_local.py'
-      - 'start_local.py'
+      - 'tools/start_local.ps1'
       - 'pyproject.toml'
       - '.github/workflows/python-quality.yml'
   pull_request:
@@ -34,9 +32,7 @@ on:
       - '*.cmd'
       - '*.bat'
       - 'tools/setup_local.ps1'
-      - 'start_*.ps1'
-      - 'launch_local.py'
-      - 'start_local.py'
+      - 'tools/start_local.ps1'
       - 'pyproject.toml'
       - '.github/workflows/python-quality.yml'
   workflow_dispatch:

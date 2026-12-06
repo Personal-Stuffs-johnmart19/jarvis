@@ -13,7 +13,7 @@ from unittest import mock
 
 sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 
-import api_keys
+from local_mode import api_keys
 
 
 class ApiKeysTest(unittest.TestCase):

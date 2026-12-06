@@ -24,7 +24,7 @@ def get_base_dir() -> Path:
     return Path(__file__).resolve().parent.parent
 
 
-CONFIG_PATH = get_base_dir() / "config" / "api_keys.json"
+CONFIG_PATH = get_base_dir() / "config" / "local_mode.api_keys.json"
 
 
 def _load_config() -> dict:
@@ -38,7 +38,7 @@ def _load_config() -> dict:
 
 def _creds_error(cfg: dict) -> str | None:
     try:
-        import google_oauth
+        from local_mode import google_oauth
         if google_oauth.has_token():
             return None  # full Gmail API via OAuth — no app password needed
     except Exception:
@@ -134,7 +134,7 @@ def _read_gmail(cfg: dict, limit: int) -> str:
 
 def _gmail_service(creds=None):
     from googleapiclient.discovery import build
-    import google_oauth
+    from local_mode import google_oauth
     creds = creds or google_oauth.get_credentials()
     if not creds:
         return None
@@ -196,7 +196,7 @@ def gmail_action(
 
     # Prefer Gmail API when OAuth is available
     try:
-        import google_oauth
+        from local_mode import google_oauth
         if google_oauth.has_token():
             try:
                 if action in ("send", "compose"):

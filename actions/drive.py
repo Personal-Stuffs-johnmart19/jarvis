@@ -1,7 +1,7 @@
 """actions/drive.py — Google Drive (list / search / read / upload)."""
 from googleapiclient.discovery import build
 
-import google_oauth
+from local_mode import google_oauth
 
 
 def _service():

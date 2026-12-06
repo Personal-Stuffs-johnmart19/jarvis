@@ -18,7 +18,7 @@ def test_all_declared_tools_and_handlers_import_cleanly():
 
 
 def test_gmail_omitted_action_requires_confirmation_and_read_stays_low():
-    import safety
+    from local_mode import safety
 
     assert safety.classify("gmail", {}) == safety.Risk.HIGH
     assert safety.classify("gmail", {"action": "send"}) == safety.Risk.HIGH
@@ -27,7 +27,7 @@ def test_gmail_omitted_action_requires_confirmation_and_read_stays_low():
 
 
 def test_code_helper_optimize_requires_approval_and_refuses_silent_truncation(tmp_path):
-    import safety
+    from local_mode import safety
     from actions import code_helper
     from local_mode.tools import ToolRegistry
 

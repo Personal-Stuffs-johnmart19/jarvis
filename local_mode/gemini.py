@@ -19,7 +19,7 @@ from tenacity import RetryCallState, retry, stop_after_attempt, wait_exponential
 
 
 def has_key() -> bool:
-    from api_keys import get_all_keys
+    from local_mode.api_keys import get_all_keys
     return bool(os.environ.get("GEMINI_API_KEY") or os.environ.get("GOOGLE_API_KEY") or os.environ.get("JARVIS_GEMINI_API_KEY") or KEY_FILE.is_file() or BOOTSTRAP_FILE.is_file() or get_all_keys())
 
 
@@ -35,7 +35,7 @@ def create_client(*, network: dict[str, str] | None = None,
         raise ValueError("Для свободных запросов задайте GEMINI_API_KEY. Две основные команды работают локально без ключа.")
     # Совместимость с именем ключа исходного Jarvis, без записи секрета в файл.
     if not os.environ.get("GEMINI_API_KEY") and not os.environ.get("GOOGLE_API_KEY"):
-        from api_keys import next_key
+        from local_mode.api_keys import next_key
         os.environ["GEMINI_API_KEY"] = next_key()
     if any(os.environ.get(name, "").lower() in {"true", "1"} for name in
            ("GOOGLE_GENAI_USE_VERTEXAI", "GOOGLE_GENAI_USE_ENTERPRISE")):

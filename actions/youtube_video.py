@@ -26,7 +26,7 @@ def get_base_dir() -> Path:
 
 
 BASE_DIR        = get_base_dir()
-API_CONFIG_PATH = BASE_DIR / "config" / "api_keys.json"
+API_CONFIG_PATH = BASE_DIR / "config" / "local_mode.api_keys.json"
 
 HEADERS = {
     "User-Agent": (
@@ -39,7 +39,7 @@ HEADERS = {
 
 
 def _get_api_key() -> str:
-    from api_keys import next_key
+    from local_mode.api_keys import next_key
     return next_key()
 
 def _get_default_browser_name() -> str | None:

@@ -6,7 +6,7 @@ import subprocess
 from pathlib import Path
 import traceback
 
-ROOT = Path(__file__).resolve().parent
+ROOT = Path(__file__).resolve().parent.parent
 
 
 def _show_startup_error(log: Path, detail: str = "") -> None:
@@ -39,7 +39,7 @@ def main() -> int:
                     from local_mode.setup_state import check_environment
                     if check_environment(ROOT):
                         # Reload .pth files, native libraries and installed packages.
-                        subprocess.Popen([sys.executable, "-X", "utf8", str(ROOT / "launch_local.py"), *arguments],
+                        subprocess.Popen([sys.executable, "-X", "utf8", "-m", "local_mode.launch", *arguments],
                                          cwd=ROOT, creationflags=subprocess.CREATE_NO_WINDOW, close_fds=True)
                         return 0
                     if not arguments:

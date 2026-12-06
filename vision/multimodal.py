@@ -19,7 +19,7 @@ class MultimodalVision:
             return True
         try:
             from google import genai
-            from api_keys import next_key
+            from local_mode.api_keys import next_key
             self._client = True
             return True
         except Exception as exc:

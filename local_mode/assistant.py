@@ -119,7 +119,7 @@ class LocalAgent:
         return {"ok": True, "action": "list_windows", "windows": [asdict(item) for item in self.windows.list_windows()]}
 
     def _change_key(self, args: dict) -> str:
-        from api_keys import add_key
+        from local_mode.api_keys import add_key
         add_key(args["key"])
         if self.client is not None:
             self.client.close()

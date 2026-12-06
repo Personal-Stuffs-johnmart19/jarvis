@@ -59,7 +59,7 @@ def neural_voices() -> list[dict[str, str]]:
 
 def gemini_tts_configured() -> bool:
     """Check actual shared credential values locally, never key-file existence alone."""
-    from api_keys import get_all_keys
+    from local_mode.api_keys import get_all_keys
     from local_mode.credentials import load_key
     try:
         if any(isinstance(key, str) and key.strip() for key in get_all_keys()):

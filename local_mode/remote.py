@@ -17,7 +17,7 @@ class RemoteServices:
         self.threads: list[threading.Thread] = []
 
     def start(self) -> None:
-        import telegram_bot
+        from local_mode import telegram_bot
         cfg = telegram_bot.load_config()
         token = os.environ.get("JARVIS_TELEGRAM_TOKEN") or cfg.get("telegram_bot_token")
         chat = os.environ.get("JARVIS_TELEGRAM_CHAT_ID") or cfg.get("telegram_chat_id")
@@ -32,7 +32,7 @@ class RemoteServices:
                 and str(message.get("from", {}).get("id")) == owner)
 
     def _telegram(self, token: str, owner: str) -> None:
-        import telegram_bot as tg
+        import local_mode.telegram_bot as tg
         offset = 0
         synced = False
         while not self.stop_event.is_set():

@@ -35,7 +35,7 @@ AUTH_URI     = "https://accounts.google.com/o/oauth2/v2/auth"
 def get_base_dir() -> Path:
     if getattr(sys, "frozen", False):
         return Path(sys.executable).parent
-    return Path(__file__).resolve().parent
+    return Path(__file__).resolve().parent.parent
 
 
 CONFIG_PATH = get_base_dir() / "config" / "api_keys.json"

@@ -17,7 +17,7 @@ findstr /x /c:"unified-v4" "data\setup-complete.txt" >nul
 if errorlevel 1 goto auto_setup
 
 :launch
-start "" /b "%~dp0.venv\Scripts\pythonw.exe" -X utf8 "%~dp0launch_local.py" %*
+start "" /b "%~dp0.venv\Scripts\pythonw.exe" -X utf8 -m local_mode.launch %*
 if errorlevel 1 goto launch_failed
 popd
 exit /b 0
@@ -42,7 +42,7 @@ if not exist "%~dp0.venv\Scripts\python.exe" (
     popd
     exit /b 1
 )
-"%~dp0.venv\Scripts\python.exe" -X utf8 "%~dp0start_local.py" %1 %2 %3 %4 %5 %6 %7 %8 %9
+"%~dp0.venv\Scripts\python.exe" -X utf8 -m local_mode.cli %1 %2 %3 %4 %5 %6 %7 %8 %9
 set "CLI_CODE=%ERRORLEVEL%"
 popd
 exit /b %CLI_CODE%

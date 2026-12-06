@@ -9,7 +9,7 @@ import unittest
 
 sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 
-import safety
+from local_mode import safety
 
 
 class RiskClassificationTest(unittest.TestCase):

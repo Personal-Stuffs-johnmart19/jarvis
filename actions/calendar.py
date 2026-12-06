@@ -3,7 +3,7 @@ from datetime import datetime, timedelta, timezone
 
 from googleapiclient.discovery import build
 
-import google_oauth
+from local_mode import google_oauth
 
 
 def _service():

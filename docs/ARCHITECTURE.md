@@ -4,7 +4,7 @@
   <img src="../.github/assets/architecture.svg" alt="How Jarvis fits together: START.cmd launches the manifest-selected Tauri desktop host over private stdio to local_mode.desktop_host, coordinating React surfaces, Rust native modules, Python services and local or cloud runtimes" width="880" />
 </p>
 
-`START.cmd` → `launch_local.py` → manifest-selected Tauri desktop → private stdio bridge → `local_mode.desktop_host`.
+`START.cmd` → `local_mode/launch.py` → manifest-selected Tauri desktop → private stdio bridge → `local_mode.desktop_host`.
 
 The desktop shell and embedded Files & Tools surface are React/TypeScript. Rust owns native windows, process trees, filesystem/PTY adapters, MCP transports, utility execution and managed downloads. Python owns application services, model/audio adapters, document extraction and persisted document data. There is no parallel Tk desktop.
 

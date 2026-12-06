@@ -5,7 +5,7 @@ import os
 from pathlib import Path
 from typing import Any
 
-CONFIG_PATH = Path(__file__).resolve().parent / "config" / "api_keys.json"
+CONFIG_PATH = Path(__file__).resolve().parent.parent / "config" / "api_keys.json"
 
 
 def get_all_keys() -> list[str]:
@@ -22,7 +22,7 @@ def next_key() -> str:
     keys = get_all_keys()
     key = keys[0] if keys else load_key()
     if not key:
-        raise KeyError("Настройте ключ через start_local.py --set-key.")
+        raise KeyError("Configure a Gemini API key in Settings or via START.cmd --cli --set-key.")
     return key
 
 

@@ -4,7 +4,7 @@ import threading
 from types import ModuleType, SimpleNamespace
 from unittest.mock import Mock
 import pytest
-import api_keys
+from local_mode import api_keys
 from local_mode import credentials, voice_settings
 
 

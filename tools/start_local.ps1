@@ -4,7 +4,7 @@ Push-Location $repoRoot
 try {
     $localPython = Join-Path $repoRoot '.venv/Scripts/python.exe'
     if (-not (Test-Path -LiteralPath $localPython)) { throw 'Run INSTALL.cmd first.' }
-    & $localPython -X utf8 (Join-Path $repoRoot 'start_local.py') @args
+    & $localPython -X utf8 -m local_mode.cli @args
     $localExitCode = $LASTEXITCODE
 } finally { Pop-Location }
 exit $localExitCode
