@@ -1,9 +1,10 @@
 ﻿#Requires -Version 7.0
-param([switch]$CheckOnly)
+param([switch]$CheckOnly, [switch]$Interactive)
 $ErrorActionPreference = 'Stop'
 $repoRoot = Split-Path -Parent $PSScriptRoot
+$isInteractive = $Interactive -or ($env:JARVIS_INTERACTIVE_BUILD -eq '1')
 . (Join-Path $PSScriptRoot 'hidden_console.ps1')
-if ($IsWindows -and -not (Test-JarvisHiddenConsole)) {
+if ($IsWindows -and -not $isInteractive -and -not (Test-JarvisHiddenConsole)) {
     $switches = @($PSBoundParameters.Keys | Where-Object { [bool]$PSBoundParameters[$_] } | ForEach-Object { '-' + $_ })
     exit (Invoke-JarvisHiddenScript -ScriptPath $PSCommandPath -Arguments $switches -WorkingDirectory $repoRoot)
 }
@@ -28,10 +29,18 @@ function Invoke-Pnpm {
 }
 Push-Location apps/desktop
 try {
+    if ($isInteractive) { Write-Host '[1/3] Installing desktop frontend dependencies...' }
     Invoke-Pnpm -Arguments @('install','--frozen-lockfile','--ignore-scripts')
+    if ($isInteractive) { Write-Host '[2/3] Building desktop frontend (Vite)...' }
     Invoke-Pnpm -Arguments @('run','build')
-    if ($CheckOnly) { cargo check --manifest-path src-tauri/Cargo.toml --locked }
-    else { cargo build --release --manifest-path src-tauri/Cargo.toml --locked }
+    if ($CheckOnly) {
+        if ($isInteractive) { Write-Host '[3/3] Checking Rust desktop host (cargo check)...' }
+        cargo check --manifest-path src-tauri/Cargo.toml --locked
+    }
+    else {
+        if ($isInteractive) { Write-Host '[3/3] Compiling Tauri Rust release binary...' }
+        cargo build --release --manifest-path src-tauri/Cargo.toml --locked
+    }
     if ($LASTEXITCODE -ne 0) { throw 'Ошибка Rust' }
     if (-not $CheckOnly) {
         $destination = Join-Path $repoRoot 'desktop-bin'
@@ -58,5 +67,6 @@ try {
         Get-ChildItem -LiteralPath $destination -File -Filter 'jarvis-desktop-*.exe' |
             Where-Object { $_.Name -ne $filename } |
             ForEach-Object { Remove-Item -LiteralPath $_.FullName -Force -ErrorAction SilentlyContinue }
+        if ($isInteractive) { Write-Host ("  OK: Built desktop-bin/{0}" -f $filename) }
     }
 } finally { Pop-Location }

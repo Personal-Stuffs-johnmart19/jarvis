@@ -14,6 +14,7 @@ import {
   Activity,
   AudioLines,
   ChevronRight,
+  Files,
   FileText,
   House,
   Info,
@@ -23,6 +24,7 @@ import {
   MicOff,
   Minimize2,
   Moon,
+  Network,
   Pause,
   PictureInPicture2,
   Settings,
@@ -362,18 +364,22 @@ function App() {
             ["Chat", House],
             ["Files & Tools", FileText],
             ["Models", SlidersHorizontal],
+            ["Integrations", Network],
             ["Agents", Bot],
+            ["Speech & Voice", AudioLines],
+            ["Documents", Files],
             ["Themes", Palette],
             ["Settings", Settings],
           ].map(([name, Icon]) => {
             const Label = Icon as typeof House;
+            const directSections = ["Models", "Integrations", "Agents", "Speech & Voice", "Documents", "Themes"];
             return (
               <button
                 key={String(name)}
                 className={
                   String(name) ===
                   (tab
-                    ? ["Models", "Agents", "Themes"].includes(tab)
+                    ? directSections.includes(tab)
                       ? tab
                       : "Settings"
                     : workspaceVisible

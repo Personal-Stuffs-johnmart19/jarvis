@@ -27,7 +27,7 @@ import { UsagePanel, CapabilitiesPanel } from "./ServicePanels";
 import { EmbeddingPanel } from "./EmbeddingPanel";
 import { TranslationPanel } from "./TranslationPanel";
 import { Snapshot } from "./bridge";
-import { applyWorkbenchTheme, workbenchTabs } from "./Workbench";
+import { applyWorkbenchTheme, resolveSettingsSection, workbenchTabs } from "./Workbench";
 
 export const commonSections = [
   "General",
@@ -140,9 +140,16 @@ export function GlobalSettings({
     };
   }, []);
   const shared = workbenchTabs[section];
-  const sendSection = () => frame.current?.contentWindow?.postMessage(
-    { type: "jarvis:settings-tab", tab: shared || "general", libraryKind }, location.origin,
-  );
+  const initialTabRef = useRef(shared || "general");
+  const [frameReady, setFrameReady] = useState(false);
+  const [syncedTab, setSyncedTab] = useState(initialTabRef.current);
+  const sendSection = () => {
+    if (!shared) return;
+    frame.current?.contentWindow?.postMessage(
+      { type: "jarvis:settings-tab", tab: shared, libraryKind },
+      location.origin,
+    );
+  };
   useEffect(sendSection, [shared, libraryKind]);
   useEffect(() => {
     const receive = (event: MessageEvent) => {
@@ -151,14 +158,17 @@ export function GlobalSettings({
         event.source !== frame.current?.contentWindow
       )
         return;
-      if (event.data?.type === "jarvis:settings-ready") sendSection();
+      if (event.data?.type === "jarvis:settings-ready") {
+        setFrameReady(true);
+        if (typeof event.data.tab === "string") setSyncedTab(event.data.tab);
+        if (shared && event.data.tab !== shared) sendSection();
+      }
+      if (event.data?.type === "jarvis:settings-tab-applied" && typeof event.data.tab === "string") {
+        setSyncedTab(event.data.tab);
+      }
       if (event.data?.type === "jarvis:close-settings") closeRef.current();
       if (event.data?.type === "jarvis:settings")
-        select(
-          Object.keys(workbenchTabs).find(
-            (k) => workbenchTabs[k] === event.data.tab,
-          ) || "General",
-        );
+        select(resolveSettingsSection(event.data.tab));
       if (event.data?.type === "jarvis:theme" && event.data.colors) {
         applyWorkbenchTheme(event.data.colors);
         if (["dark", "light"].includes(event.data.mode))
@@ -278,8 +288,9 @@ export function GlobalSettings({
           <div className="global-settings-content">
             <iframe
                 ref={frame}
-                src="workbench-settings.html?embedded=1"
+                src={`workbench-settings.html?embedded=1&tab=${encodeURIComponent(initialTabRef.current)}`}
                 hidden={!shared}
+                style={{ visibility: !shared || (frameReady && syncedTab === shared) ? "visible" : "hidden" }}
                 onLoad={sendSection}
                 title={t(section)}
               />

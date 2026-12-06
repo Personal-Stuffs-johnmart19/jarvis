@@ -122,14 +122,17 @@ export function SettingsApp() {
   }, [init]);
 
   useEffect(() => {
-    const apply = (detail: string) => {
+    const apply = (detail: string): SettingsTab | null => {
       if (detail === "ai" || detail === "connections") {
         setActive("models");
-        return;
+        return "models";
       }
       if ((VALID_TABS as string[]).includes(detail)) {
-        setActive(detail as SettingsTab);
+        const next = detail as SettingsTab;
+        setActive(next);
+        return next;
       }
+      return null;
     };
     const receive = (event: MessageEvent) => {
       if (event.origin !== location.origin || event.source !== window.parent || event.data?.type !== "jarvis:settings-tab") return;
@@ -137,11 +140,14 @@ export function SettingsApp() {
       if (event.data.libraryKind === "tts") url.searchParams.set("libraryKind", "tts");
       else url.searchParams.delete("libraryKind");
       history.replaceState(null, "", url);
-      apply(event.data.tab);
+      const next = apply(event.data.tab);
+      if (embedded && next) {
+        window.parent.postMessage({ type: "jarvis:settings-tab-applied", tab: next }, location.origin);
+      }
       if (event.data.libraryKind === "tts") window.dispatchEvent(new CustomEvent("jarvis:model-library", { detail: "tts" }));
     };
     window.addEventListener("message", receive);
-    if (embedded) window.parent.postMessage({ type: "jarvis:settings-ready" }, location.origin);
+    if (embedded) window.parent.postMessage({ type: "jarvis:settings-ready", tab: readInitialTab() }, location.origin);
     const unlistenPromise = getCurrentWebviewWindow().listen<string>(
       "terax:settings-tab",
       (e) => apply(e.payload),
@@ -150,7 +156,7 @@ export function SettingsApp() {
       window.removeEventListener("message", receive);
       void unlistenPromise.then((un) => un());
     };
-  }, []);
+  }, [embedded]);
 
   return (
     <div

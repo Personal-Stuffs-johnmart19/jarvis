@@ -13,10 +13,11 @@ if not defined PWSH (
     exit /b 1
 )
 
+set "JARVIS_INTERACTIVE_BUILD=1"
 if /i "%~1"=="--check" (
-    "%PWSH%" -NoProfile -ExecutionPolicy Bypass -File "%~dp0tools\build_desktop.ps1" -CheckOnly
+    "%PWSH%" -NoProfile -ExecutionPolicy Bypass -File "%~dp0tools\build_desktop.ps1" -CheckOnly -Interactive
 ) else (
-    "%PWSH%" -NoProfile -ExecutionPolicy Bypass -File "%~dp0tools\build_desktop.ps1" %*
+    "%PWSH%" -NoProfile -ExecutionPolicy Bypass -File "%~dp0tools\build_desktop.ps1" -Interactive %*
 )
 if errorlevel 1 (
     echo.

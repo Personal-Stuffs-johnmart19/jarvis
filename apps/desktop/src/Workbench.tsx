@@ -12,6 +12,34 @@ export const workbenchTabs: Record<string, string> = {
   Editor: "editor",
   About: "about",
 };
+const jarvisSectionAliases: Record<string, string> = {
+  ai: "Models",
+  connections: "Models",
+  speech: "Speech & Voice",
+  voice: "Speech & Voice",
+  "speech & voice": "Speech & Voice",
+  browser: "Browser",
+  documents: "Documents",
+  rag: "Documents",
+  "api usage": "API Usage",
+  usage: "API Usage",
+  queue: "Queue",
+  utilities: "Utilities",
+  "network & proxy": "Network & Proxy",
+  network: "Network & Proxy",
+  camera: "Camera",
+  prompts: "Prompts",
+  features: "Features",
+};
+export function resolveSettingsSection(tab: string | undefined): string {
+  if (!tab) return "General";
+  const direct = Object.keys(workbenchTabs).find(
+    (k) => k === tab || workbenchTabs[k] === tab,
+  );
+  if (direct) return direct;
+  const normalized = tab.trim().toLowerCase();
+  return jarvisSectionAliases[normalized] || "General";
+}
 const colorMap: Record<string, string> = {
   foreground: "--text",
   mutedForeground: "--muted",
@@ -67,11 +95,7 @@ export function Workbench({
       }
 
       if (event.data?.type === "jarvis:settings")
-        onSettings(
-          Object.keys(workbenchTabs).find(
-            (k) => workbenchTabs[k] === event.data.tab,
-          ) || "General",
-        );
+        onSettings(resolveSettingsSection(event.data.tab));
       if (event.data?.type === "jarvis:theme" && event.data.colors) {
         applyWorkbenchTheme(event.data.colors);
         if (["dark", "light"].includes(event.data.mode))
@@ -108,11 +132,7 @@ export function Workbench({
     window.addEventListener("jarvis-focus-chat", focus);
     window.addEventListener("jarvis-suggestions", hints);
     const off = listen<string>("jarvis:workbench-settings", (e) =>
-      onSettings(
-        Object.keys(workbenchTabs).find(
-          (k) => workbenchTabs[k] === e.payload,
-        ) || "General",
-      ),
+      onSettings(resolveSettingsSection(e.payload)),
     );
     return () => {
       window.removeEventListener("jarvis-theme-mode", theme);
