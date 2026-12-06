@@ -4,11 +4,11 @@ Updated 2026-12-06. Evidence applies to the named source, artifact and exercised
 
 ## Selected Windows portable
 
-- Build source: `d6ec88d889a56ee018d6b50afe34054c2d547376`; `apps/desktop/` tree: `2b8c62533e04ba12031b2c86d3b4d59b63c7c217`.
-- Portable: `jarvis-desktop-5c82b1ffbb211feeb8e063c647565e9da38ec89b5790dab0ecacb2bbe3354e36.exe` (28,358,144 bytes; PE `CompanyName`: `johnmart19`, `ProductName`: `Jarvis`).
-- SHA-256: `5c82b1ffbb211feeb8e063c647565e9da38ec89b5790dab0ecacb2bbe3354e36`.
-- One optimized build completed in 225.9 seconds (`./tools/checks/agent.ps1 -Build`). Subsequent release-document changes do not change embedded application inputs.
-- The manifest selects the latest portable and retires obsolete root `jarvis-desktop-b589b985c601ab0b0ca4132e9eef9a5bd0700e5b2f0848a9b2a0955fb020dfca.exe`. The required terminal companion remains `desktop-bin/companions/terax/2e2471fb833e097d/terax-cli.exe`, SHA-256 `2e2471fb833e097d0edd8f0dc525f1dcd02ed0dc3254110acbbb5a871bd8ed51`, with its upstream notices. Python packages, engines and model weights remain separate.
+- Build source: `cedd39989837bc160955b868a5b3709d41ddf842`; `apps/desktop/` tree: `127ac37c4f55f7a742cc2bd8cfcbeecd535c0e45`.
+- Portable: `jarvis-desktop-d2f512dfcdf47a87ae050825d4bd8b306b42336c14444c1d8f55b1e2273131da.exe` (28,358,144 bytes; PE `CompanyName`: `johnmart19`, `ProductName`: `Jarvis`).
+- SHA-256: `d2f512dfcdf47a87ae050825d4bd8b306b42336c14444c1d8f55b1e2273131da`.
+- One optimized build completed in 239.9 seconds (`./tools/checks/agent.ps1 -Build`). Subsequent release-document changes do not change embedded application inputs.
+- The manifest selects the latest portable and retires obsolete root `jarvis-desktop-5c82b1ffbb211feeb8e063c647565e9da38ec89b5790dab0ecacb2bbe3354e36.exe`. The required terminal companion remains `desktop-bin/companions/terax/2e2471fb833e097d/terax-cli.exe`, SHA-256 `2e2471fb833e097d0edd8f0dc525f1dcd02ed0dc3254110acbbb5a871bd8ed51`, with its upstream notices. Python packages, engines and model weights remain separate.
 
 ## Upstream sync (Kaizumi `8085f243` + Terax AI `8294501d`) and PR integration verification
 

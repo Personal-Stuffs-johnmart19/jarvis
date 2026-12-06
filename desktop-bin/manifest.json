@@ -1,6 +1,6 @@
 {
-  "version": "0.1.0",
-  "sha256": "5c82b1ffbb211feeb8e063c647565e9da38ec89b5790dab0ecacb2bbe3354e36",
   "platform": "windows-x86_64",
-  "file": "jarvis-desktop-5c82b1ffbb211feeb8e063c647565e9da38ec89b5790dab0ecacb2bbe3354e36.exe"
+  "sha256": "d2f512dfcdf47a87ae050825d4bd8b306b42336c14444c1d8f55b1e2273131da",
+  "version": "0.1.0",
+  "file": "jarvis-desktop-d2f512dfcdf47a87ae050825d4bd8b306b42336c14444c1d8f55b1e2273131da.exe"
 }
