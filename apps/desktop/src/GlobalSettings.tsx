@@ -72,6 +72,7 @@ const advanced = [
   "About",
 ];
 type Props = {
+  open: boolean;
   section: string;
   select: (value: string) => void;
   close: () => void;
@@ -83,6 +84,7 @@ type Props = {
   onMode: (v: string) => void;
 };
 export function GlobalSettings({
+  open,
   section,
   select,
   close,
@@ -115,6 +117,7 @@ export function GlobalSettings({
   const closeRef = useRef(close);
   closeRef.current = close;
   useEffect(() => {
+    if (!open) return;
     const previous = document.activeElement;
     const overflow = [
       document.documentElement.style.overflow,
@@ -138,11 +141,10 @@ export function GlobalSettings({
       if (previous instanceof HTMLElement && previous.isConnected)
         previous.focus();
     };
-  }, []);
+  }, [open]);
   const shared = workbenchTabs[section];
-  const initialTabRef = useRef(shared || "general");
   const [frameReady, setFrameReady] = useState(false);
-  const [syncedTab, setSyncedTab] = useState(initialTabRef.current);
+  const [syncedTab, setSyncedTab] = useState("general");
   const sendSection = () => {
     if (!shared) return;
     frame.current?.contentWindow?.postMessage(
@@ -150,7 +152,9 @@ export function GlobalSettings({
       location.origin,
     );
   };
-  useEffect(sendSection, [shared, libraryKind]);
+  useEffect(() => {
+    if (open) sendSection();
+  }, [open, shared, libraryKind]);
   useEffect(() => {
     const receive = (event: MessageEvent) => {
       if (
@@ -182,6 +186,8 @@ export function GlobalSettings({
     <div
       ref={backdrop}
       className="modal-backdrop"
+      hidden={!open}
+      aria-hidden={!open || undefined}
       onMouseDown={(event) => {
         if (event.target === event.currentTarget) close();
       }}
@@ -288,13 +294,13 @@ export function GlobalSettings({
           <div className="global-settings-content">
             <iframe
                 ref={frame}
-                src={`workbench-settings.html?embedded=1&tab=${encodeURIComponent(initialTabRef.current)}`}
+                src="workbench-settings.html?embedded=1"
                 hidden={!shared}
                 style={{ visibility: !shared || (frameReady && syncedTab === shared) ? "visible" : "hidden" }}
                 onLoad={sendSection}
                 title={t(section)}
               />
-            {!shared && (
+            {open && !shared && (
               <div className="global-settings-scroll">
                 <h3>{t(section)}</h3>
                 {section === "Utilities" ? (

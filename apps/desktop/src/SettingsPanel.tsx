@@ -74,6 +74,17 @@ export function SettingsPanel({
     [camera, setCamera] = useState(""),
     [allowed, setAllowed] = useState(false),
     [frame, setFrame] = useState("");
+  useEffect(() => {
+    if (!snapshot) return;
+    setMicrophone(String(snapshot.microphone ?? ""));
+    setVoice(snapshot.voice || "");
+    setVoices(snapshot.voices || []);
+    setMode(snapshot.network?.mode || "auto");
+    setProxy(snapshot.network?.proxy || "");
+  }, [snapshot]);
+  useEffect(() => {
+    setItems(hints);
+  }, [hints]);
   const [synthesisControls, setSynthesisControls] = useState<{language:string; automatic_speed:boolean; speed:number; inference_steps:number}>();
   const [synthesisLanguages, setSynthesisLanguages] = useState<string[]>([]);
   const [speechPreview, setSpeechPreview] = useState<string>();

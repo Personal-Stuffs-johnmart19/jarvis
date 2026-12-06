@@ -549,9 +549,10 @@ function App() {
           {t("Ctrl + K - Type · Enter - Send")}
         </span>
       </footer>
-      {tab && (
+      {!orbOnly && (
         <GlobalSettings
-          section={tab}
+          open={Boolean(tab)}
+          section={tab || "General"}
           select={requestTab}
           close={() => setTab("")}
           snapshot={snapshot}

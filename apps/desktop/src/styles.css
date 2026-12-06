@@ -670,6 +670,9 @@ kbd {
   place-items: center;
   padding: 24px;
 }
+.modal-backdrop[hidden] {
+  display: none;
+}
 .modal {
   width: min(760px, 95vw);
   max-height: 88dvh;

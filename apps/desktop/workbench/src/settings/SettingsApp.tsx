@@ -101,6 +101,7 @@ export function SettingsApp() {
   const embedded = new URLSearchParams(location.search).has("embedded");
   const [active, setActive] = useState<SettingsTab>(readInitialTab);
   const init = usePreferencesStore((s) => s.init);
+  const hydrated = usePreferencesStore((s) => s.hydrated);
   const ActiveSection = TABS.find((t) => t.id === active)?.component;
   useEffect(() => {
     if (!embedded) return;
@@ -147,7 +148,6 @@ export function SettingsApp() {
       if (event.data.libraryKind === "tts") window.dispatchEvent(new CustomEvent("jarvis:model-library", { detail: "tts" }));
     };
     window.addEventListener("message", receive);
-    if (embedded) window.parent.postMessage({ type: "jarvis:settings-ready", tab: readInitialTab() }, location.origin);
     const unlistenPromise = getCurrentWebviewWindow().listen<string>(
       "terax:settings-tab",
       (e) => apply(e.payload),
@@ -157,6 +157,12 @@ export function SettingsApp() {
       void unlistenPromise.then((un) => un());
     };
   }, [embedded]);
+
+  useEffect(() => {
+    if (embedded && hydrated) {
+      window.parent.postMessage({ type: "jarvis:settings-ready", tab: active }, location.origin);
+    }
+  }, [embedded, hydrated]);
 
   return (
     <div
@@ -197,7 +203,7 @@ export function SettingsApp() {
 
       <main className="min-h-0 flex-1 overflow-y-auto px-8 pt-6 pb-7 [-ms-overflow-style:none] [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
         <div className="mx-auto w-full max-w-160">
-          {ActiveSection && <ActiveSection />}
+          {hydrated && ActiveSection && <ActiveSection />}
         </div>
       </main>
     </div>
