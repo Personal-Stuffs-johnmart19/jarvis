@@ -32,7 +32,7 @@ winrt-Windows.Foundation.Collections
 winrt-Windows.Storage.Streams
 winrt-Windows.Security.Cryptography
 openwakeword==0.6.0
-piper-tts==1.8.0
+piper-tts==1.9.2
 onnx==1.23.2
 faster-whisper==1.2.1
 
