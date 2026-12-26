@@ -32,10 +32,10 @@ winrt-Windows.Foundation.Collections
 winrt-Windows.Storage.Streams
 winrt-Windows.Security.Cryptography
 openwakeword==0.6.0
-piper-tts==1.8.0
-onnx==1.23.2
+piper-tts==1.9.2
+onnx==1.24.0
 faster-whisper==1.2.1
 
-pypdfium2==5.15.2
+pypdfium2==5.16.0
 python-docx==1.2.0
 sentencepiece==0.2.3
